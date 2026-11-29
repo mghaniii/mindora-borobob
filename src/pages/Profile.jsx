@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth'
+import { useLearningLevel } from '../features/dashboard'
 import {
   getProfileExtras,
   getLearningStats,
@@ -118,9 +119,10 @@ function ProfileContent({ user }) {
 
   const stats = getLearningStats(user.id)
   const result = getDiagnosticResult(user.id)
+  const { level: learningLevel, isLoading: isLevelLoading } = useLearningLevel()
   // Hasil tersimpan versi lama belum punya domains; jangan render rincian dari bentuk itu
   const resultDetail = Array.isArray(result?.domains) ? result : null
-  const level = Math.floor(stats.xp / 500) + 1
+  const level = learningLevel?.level ?? null
 
   useEffect(() => {
     if (!notice) return
@@ -228,7 +230,7 @@ function ProfileContent({ user }) {
                   {getInitials(user.name)}
                 </div>
                 <span className="absolute -right-1 -bottom-1 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[11px] leading-4 font-bold whitespace-nowrap text-white ring-2 ring-white">
-                  <SparklesIcon size={12} /> Lvl {level}
+                  <SparklesIcon size={12} /> {isLevelLoading ? 'Memuat level' : `Lvl ${level ?? '-'}`}
                 </span>
               </div>
 

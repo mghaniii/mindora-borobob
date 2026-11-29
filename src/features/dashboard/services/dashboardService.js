@@ -32,8 +32,8 @@ const DEFAULT_VISUAL = {
   image: null,
 }
 
-const getDashboardData = async (path) => {
-  const response = await api.get(path)
+const getDashboardData = async (path, options) => {
+  const response = await api.get(path, options)
   return response.data
 }
 
@@ -46,6 +46,8 @@ const getInitials = (name) => String(name || '')
   .toUpperCase()
 
 export const getDashboardSummary = () => getDashboardData('/dashboard/summary')
+
+export const getUserLevel = (options) => getDashboardData('/dashboard/level', options)
 
 export const getContinueLearning = () => getDashboardData('/dashboard/continue-learning')
 

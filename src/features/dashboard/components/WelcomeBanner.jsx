@@ -62,7 +62,7 @@ export function WelcomeBanner({
               cx="48"
               cy="48"
               r={radius}
-              className="stroke-secondary transition-all duration-700 ease-out"
+              className="stroke-daily-target-progress transition-all duration-700 ease-out"
               strokeWidth="7"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}

@@ -89,8 +89,8 @@ export const PERFORMA_MATRIKS = {
 
 export const KUIS_HARIAN_ID = 'kuis-harian'
 
-export async function fetchKuisConfig(itemId) {
-  const response = await api.get(`/latihan/${encodeURIComponent(itemId)}/kuis`)
+export async function fetchKuisConfig(itemId, options) {
+  const response = await api.get(`/latihan/${encodeURIComponent(itemId)}/kuis`, options)
   return response.data
 }
 

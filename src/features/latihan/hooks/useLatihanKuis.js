@@ -37,10 +37,11 @@ export default function useLatihanKuis(itemId) {
 
   useEffect(() => {
     let cancelled = false
+    const controller = new AbortController()
 
-    fetchKuisConfig(itemId)
+    fetchKuisConfig(itemId, { signal: controller.signal })
       .then((nextConfig) => {
-        if (cancelled) return
+        if (cancelled || controller.signal.aborted) return
         if (!nextConfig) {
           setStatus('not-found')
           return
@@ -59,13 +60,14 @@ export default function useLatihanKuis(itemId) {
         setStatus('active')
       })
       .catch((error) => {
-        if (cancelled) return
+        if (cancelled || controller.signal.aborted) return
         setLoadError(error)
         setStatus(error.status === 404 ? 'not-found' : 'error')
       })
 
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [itemId, loadAttempt])
 
@@ -89,6 +91,7 @@ export default function useLatihanKuis(itemId) {
     try {
       const serverResult = await submitLatihan(config.id, {
         submissionId: submissionIdRef.current,
+        assignmentId: config.adaptive?.assignmentId,
         answers: answerRows,
         timeSpentSeconds: Math.min(
           config.durationSeconds,

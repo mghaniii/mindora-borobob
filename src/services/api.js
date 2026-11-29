@@ -25,7 +25,7 @@ const getAuthToken = () => localStorage.getItem(AUTH_TOKEN_STORAGE_KEY)
 /**
  * Permintaan HTTP dasar dengan batas waktu, header otentikasi, dan normalisasi error.
  */
-async function request(method, path, { body = null, params = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+async function request(method, path, { body = null, params = null, timeoutMs = DEFAULT_TIMEOUT_MS, signal = null } = {}) {
   const url = new URL(`${API_BASE_URL}${path}`)
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
@@ -36,6 +36,9 @@ async function request(method, path, { body = null, params = null, timeoutMs = D
   }
 
   const controller = new AbortController()
+  const abortRequest = () => controller.abort()
+  if (signal?.aborted) abortRequest()
+  else signal?.addEventListener('abort', abortRequest, { once: true })
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
@@ -69,12 +72,14 @@ async function request(method, path, { body = null, params = null, timeoutMs = D
   } catch (error) {
     if (error instanceof ApiError) throw error
     if (error.name === 'AbortError') {
+      if (signal?.aborted) throw error
       throw new ApiError(`Permintaan ${method} ${path} melebihi batas waktu`, { status: 408 })
     }
     // Umumnya muncul saat backend belum aktif atau tidak terjangkau dari jaringan
     throw new ApiError(`Tidak dapat terhubung ke backend: ${method} ${path}`, { status: null })
   } finally {
     clearTimeout(timeoutId)
+    signal?.removeEventListener('abort', abortRequest)
   }
 }
 
