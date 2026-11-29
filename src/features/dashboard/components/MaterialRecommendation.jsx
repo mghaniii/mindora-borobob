@@ -37,7 +37,7 @@ export function MaterialRecommendation({
       </div>
 
       {materials.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-sm text-gray-500">
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white shadow-card p-6 text-sm text-gray-500">
           Belum ada rekomendasi materi saat ini.
         </div>
       ) : (

@@ -18,7 +18,7 @@ export function RecommendationCard({
   return (
     <div 
       onClick={onClick}
-      className="flex-1 min-w-0 w-full p-3.5 bg-white rounded-2xl border border-slate-100/90 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-2.5 cursor-pointer group"
+      className="flex-1 min-w-0 w-full p-3.5 bg-white rounded-2xl border border-slate-100/90 shadow-card transition-all duration-200 flex flex-col justify-between gap-2.5 cursor-pointer group"
     >
       <div className="flex flex-col gap-2.5">
         {/* Sampul gambar / thumbnail materi */}

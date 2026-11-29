@@ -38,7 +38,7 @@ export function MateriSearchSort({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Cari materi, rumus, konsep.."
-            className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200/80 rounded-xl text-xs font-normal text-text-main placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-xs transition-all"
+            className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200/80 rounded-xl text-xs font-normal text-text-main placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-card transition-all"
           />
         </div>
       </div>
@@ -46,7 +46,7 @@ export function MateriSearchSort({
       {/* 2. Dropdown Status & Urutan (rounded-full) */}
      <div className="flex items-center gap-3 self-end sm:self-auto flex-wrap">
         {/* Dropdown Status */}
-         <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-2xs text-xs sm:text-sm font-rubik">
+         <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-card text-xs sm:text-sm font-sans">
           <span className="text-slate-500 font-medium">Status:</span>
           <select
             value={statusFilter}
@@ -62,7 +62,7 @@ export function MateriSearchSort({
         </div>
 
         {/* Dropdown Urutan */}
-        <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-2xs text-xs sm:text-sm font-rubik">
+        <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-card text-xs sm:text-sm font-sans">
           <span className="text-slate-500 font-medium">Urutkan:</span>
           <select
             value={sortBy}

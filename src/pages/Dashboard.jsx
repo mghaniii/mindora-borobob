@@ -32,7 +32,7 @@ function DashboardSkeleton() {
 
 function DashboardError({ message, onRetry }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col items-start gap-3">
+    <div className="rounded-2xl border border-slate-200 bg-white shadow-card p-6 flex flex-col items-start gap-3">
       <h1 className="text-lg font-bold text-zinc-900">Dashboard belum dapat dimuat</h1>
       <p className="text-sm text-gray-600">{message}</p>
       <Button variant="primary" size="sm" onClick={onRetry}>
@@ -113,7 +113,7 @@ export default function Dashboard() {
                         : openMaterials()}
                     />
                   ) : (
-                    <div className="w-full p-6 bg-white rounded-2xl border border-slate-100 flex flex-col items-start gap-3">
+                    <div className="w-full p-6 bg-white shadow-card rounded-2xl border border-slate-100 flex flex-col items-start gap-3">
                       <h2 className="text-zinc-900 text-lg font-bold">Lanjutkan Pembelajaran</h2>
                       <p className="text-sm text-gray-500">Belum ada materi aktif. Pilih materi untuk mulai belajar.</p>
                       <Button variant="outline-primary" size="sm" onClick={openMaterials}>

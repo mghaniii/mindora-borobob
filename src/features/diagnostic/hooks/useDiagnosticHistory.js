@@ -5,13 +5,10 @@ import {
   getActivities,
 } from '../services/diagnosticService'
 
-/**
- * Hook kelola data halaman Riwayat & Hasil Diagnostik.
- *
- * Alur data: page -> hook ini -> diagnosticService -> api.js.
- * Ringkasan & tren penguasaan dimuat satu kali, sedangkan daftar aktivitas
- * dimuat ulang setiap kali halaman (paginasi) atau kategori filter berganti.
- */
+const toErrorMessage = (error) => error instanceof Error
+  ? error.message
+  : 'Data riwayat diagnostik gagal dimuat.'
+
 export function useDiagnosticHistory() {
   const [summary, setSummary] = useState(null)
   const [mastery, setMastery] = useState(null)
@@ -19,60 +16,91 @@ export function useDiagnosticHistory() {
   const [totalActivities, setTotalActivities] = useState(0)
   const [category, setCategory] = useState('all')
   const [page, setPage] = useState(1)
-  const [status, setStatus] = useState('loading')
+  const [reloadToken, setReloadToken] = useState(0)
+  const [overviewStatus, setOverviewStatus] = useState('loading')
+  const [activitiesStatus, setActivitiesStatus] = useState('loading')
+  const [overviewError, setOverviewError] = useState(null)
+  const [activitiesError, setActivitiesError] = useState(null)
 
-  // Muat ringkasan & tren penguasaan topik sekali saat halaman dibuka
   useEffect(() => {
     let cancelled = false
 
     const loadOverview = async () => {
-      const [summaryData, masteryData] = await Promise.all([
-        getDiagnosticSummary(),
-        getTopicMastery(),
-      ])
-      if (cancelled) return
-      setSummary(summaryData)
-      setMastery(masteryData)
-      setStatus('ready')
+      try {
+        const [summaryData, masteryData] = await Promise.all([
+          getDiagnosticSummary(),
+          getTopicMastery(),
+        ])
+        if (cancelled) return
+        setSummary(summaryData)
+        setMastery(masteryData)
+        setOverviewStatus('ready')
+      } catch (error) {
+        if (cancelled) return
+        setOverviewError(toErrorMessage(error))
+        setOverviewStatus('error')
+      }
     }
 
     loadOverview()
-
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [reloadToken])
 
-  // Muat ulang daftar aktivitas saat halaman atau kategori filter berganti
   useEffect(() => {
     let cancelled = false
 
     const loadActivities = async () => {
-      setStatus('loading')
-      const { items, total } = await getActivities({ page, category })
-      if (cancelled) return
-      setActivities(items)
-      setTotalActivities(total)
-      setStatus('ready')
+      try {
+        const { items, total } = await getActivities({ page, category })
+        if (cancelled) return
+        setActivities(items)
+        setTotalActivities(total)
+        setActivitiesStatus('ready')
+      } catch (error) {
+        if (cancelled) return
+        setActivitiesError(toErrorMessage(error))
+        setActivitiesStatus('error')
+      }
     }
 
     loadActivities()
-
     return () => {
       cancelled = true
     }
-  }, [page, category])
+  }, [page, category, reloadToken])
 
-  // Ganti kategori filter selalu mulai dari halaman pertama
   const handleCategoryChange = (nextCategory) => {
     if (nextCategory === category) return
+    setActivitiesStatus('loading')
+    setActivitiesError(null)
+    setActivities([])
+    setTotalActivities(0)
     setCategory(nextCategory)
     setPage(1)
   }
 
-  const goToPage = (nextPage) => setPage(nextPage)
-  const nextPage = () => setPage((current) => current + 1)
-  const prevPage = () => setPage((current) => Math.max(1, current - 1))
+  const goToPage = (nextPage) => {
+    if (!Number.isSafeInteger(nextPage) || nextPage <= 0) return
+    setActivitiesStatus('loading')
+    setActivitiesError(null)
+    setActivities([])
+    setTotalActivities(0)
+    setPage(nextPage)
+  }
+
+  const retry = () => {
+    setOverviewStatus('loading')
+    setActivitiesStatus('loading')
+    setOverviewError(null)
+    setActivitiesError(null)
+    setSummary(null)
+    setMastery(null)
+    setActivities([])
+    setTotalActivities(0)
+    setReloadToken((current) => current + 1)
+  }
 
   return {
     summary,
@@ -81,11 +109,12 @@ export function useDiagnosticHistory() {
     totalActivities,
     category,
     page,
-    status,
+    overviewStatus,
+    activitiesStatus,
+    error: overviewError || activitiesError,
+    retry,
     handleCategoryChange,
     goToPage,
-    nextPage,
-    prevPage,
   }
 }
 

@@ -71,8 +71,6 @@ export function mapMaterialToCard(item) {
     statusValue = `${progress}% (${completedSubtopics}/${totalModules} Sub-bab)`
   } else if (item.status === 'completed') {
     statusValue = '100%'
-  } else if (item.status === 'ready') {
-    statusValue = `+${xpReward} XP Reward`
   }
 
   return {
