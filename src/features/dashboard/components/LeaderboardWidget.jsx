@@ -9,7 +9,7 @@ export function LeaderboardWidget({
 
   if (leaderboard.length === 0) {
     return (
-      <div className="w-full p-4 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-2">
+      <div className="w-full p-4 bg-white rounded-2xl border border-slate-100 shadow-card flex flex-col gap-2">
         <h2 className="text-zinc-900 text-lg font-bold">{title}</h2>
         <p className="text-sm text-gray-500">Belum ada peringkat kelas minggu ini.</p>
       </div>
@@ -30,7 +30,7 @@ export function LeaderboardWidget({
   }
 
   return (
-    <div className="w-full p-4 bg-white rounded-2xl border border-slate-100/80 shadow-sm flex flex-col gap-4">
+    <div className="w-full p-4 bg-white rounded-2xl border border-slate-100/80 shadow-card flex flex-col gap-4">
       {/* Bagian header peringkat */}
       <div className="flex items-center justify-between">
         <h2 className="text-zinc-900 text-lg font-bold font-sans">

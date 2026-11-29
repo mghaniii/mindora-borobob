@@ -113,7 +113,7 @@ export function Sidebar({ className = "" }) {
               className="w-6 h-4.5 object-contain"
             />
           </div>
-          <span className="text-primary font-rubik font-extrabold text-2xl leading-9 tracking-tight">
+          <span className="text-primary font-sans font-extrabold text-2xl leading-9 tracking-tight">
             Mindora
           </span>
         </Link>
@@ -129,7 +129,7 @@ export function Sidebar({ className = "" }) {
                 to={item.path}
                 className={`px-3.5 py-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary text-primary-fg shadow-[0px_4px_16px_rgba(108,92,231,0.20)]'
+                    ? 'bg-primary text-primary-fg shadow-[0_0_12px_0_color-mix(in_srgb,var(--color-primary)_75%,transparent)]'
                     : 'text-text-muted hover:bg-surface-bg hover:text-primary-dark'
                 }`}
               >

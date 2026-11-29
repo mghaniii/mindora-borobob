@@ -25,29 +25,22 @@ export default function DiagnosticHistory() {
     totalActivities,
     category,
     page,
-    status,
+    overviewStatus,
+    activitiesStatus,
+    error,
+    retry,
     handleCategoryChange,
     goToPage,
   } = useDiagnosticHistory()
 
-  // Ikuti tes diagnostik ulang dari awal
   const handleRetakeDiagnostic = () => {
     navigate('/diagnostic')
   }
 
-  // Unduh ringkasan: trigger dialog cetak browser (tanpa dependency tambahan)
   const handleDownloadSummary = () => {
     window.print()
   }
 
-  // Aksi baris tabel: 'Ulangi' menavigasi ke latihan terkait
-  const handleRowAction = (activity) => {
-    if (activity.actionLabel === 'Ulangi') {
-      navigate('/latihan/lat-2')
-    }
-  }
-
-  // Buka analisis detail: arahkan ke tes diagnostik untuk evaluasi mendalam
   const handleOpenAnalysis = () => {
     navigate('/diagnostic')
   }
@@ -117,14 +110,41 @@ export default function DiagnosticHistory() {
             </div>
           </div>
 
+          {error && (
+            <div
+              role="alert"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-danger/20 bg-danger/10 p-4 text-danger"
+            >
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-bold">Data riwayat belum berhasil dimuat</p>
+                <p className="text-sm">{error}</p>
+              </div>
+              <button
+                type="button"
+                onClick={retry}
+                className="self-start sm:self-auto shrink-0 rounded-full border border-danger/30 px-4 py-2 text-sm font-bold hover:bg-danger/10 transition-colors cursor-pointer"
+              >
+                Coba lagi
+              </button>
+            </div>
+          )}
+
           {/* C. Kartu Ringkasan Hasil Diagnostik (gauge + 3 box narasi) */}
-          {status === 'loading' && !summary ? (
+          {overviewStatus === 'loading' && !summary ? (
             <div className="w-full bg-white rounded-3xl shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] p-8 flex items-center justify-center">
               <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
-          ) : (
+          ) : summary ? (
             <DiagnosticSummaryCard summary={summary} />
-          )}
+          ) : overviewStatus === 'ready' ? (
+            <div className="w-full bg-white rounded-3xl p-8 flex flex-col items-center gap-3 text-center">
+              <h2 className="text-xl font-bold font-rubik text-text-main">Belum ada hasil diagnostik</h2>
+              <p className="text-sm text-text-muted">Selesaikan tes diagnostik pertama untuk melihat ringkasan kemampuanmu.</p>
+              <Button variant="primary" size="md" shape="pill" onClick={handleRetakeDiagnostic}>
+                Mulai Tes Diagnostik
+              </Button>
+            </div>
+          ) : null}
 
           {/* D. Tren Penguasaan Topik */}
           <TopicMasteryProgress mastery={mastery} onOpenAnalysis={handleOpenAnalysis} />
@@ -137,7 +157,8 @@ export default function DiagnosticHistory() {
             page={page}
             totalItems={totalActivities}
             onPageChange={goToPage}
-            onRowAction={handleRowAction}
+            isLoading={activitiesStatus === 'loading'}
+            isError={activitiesStatus === 'error'}
           />
 
           {/* F. Footer Keamanan Data */}

@@ -46,7 +46,7 @@ export function Header({
             type="text"
             placeholder="Cari materi atau topik..."
             onChange={(e) => onSearch && onSearch(e.target.value)}
-            className="w-full h-11 pl-10 pr-20 bg-white border border-slate-200/80 rounded-xl text-xs font-normal text-text-main placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-xs transition-all"
+            className="w-full h-11 pl-10 pr-20 bg-white border border-slate-200/80 rounded-xl text-xs font-normal text-text-main placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-card transition-all"
           />
           {/* Badge Pintasan Tombol Ctrl + K */}
           <div className="absolute right-2.5 hidden sm:flex items-center px-2 py-1 bg-[#E8EFF1] rounded-md text-[11px] font-medium text-[#474554]">

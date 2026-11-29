@@ -138,6 +138,8 @@ export function EvaluationHistoryTable({
   totalItems,
   onPageChange = null,
   onRowAction = null,
+  isLoading = false,
+  isError = false,
 }) {
   const [selected, setSelected] = useState(null)
   const [overflow, setOverflow] = useState({ visible: false, atStart: true, atEnd: true })
@@ -334,7 +336,25 @@ export function EvaluationHistoryTable({
             </tr>
           </thead>
           <tbody>
-            {activities.map((activity) => (
+            {isLoading ? (
+              <tr>
+                <td colSpan={6} className="py-10 text-center text-sm text-text-muted">
+                  Memuat riwayat aktivitas...
+                </td>
+              </tr>
+            ) : isError ? (
+              <tr>
+                <td colSpan={6} className="py-10 text-center text-sm text-danger">
+                  Riwayat aktivitas tidak dapat dimuat.
+                </td>
+              </tr>
+            ) : activities.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="py-10 text-center text-sm text-text-muted">
+                  Belum ada aktivitas pada kategori ini.
+                </td>
+              </tr>
+            ) : activities.map((activity) => (
               <tr
                 key={activity.id}
                 className="border-b border-surface-muted last:border-b-0 hover:bg-surface/50 transition-colors"

@@ -61,15 +61,21 @@ export function TopicMasteryProgress({ mastery, onOpenAnalysis = null }) {
 
       {/* Daftar Baris Penguasaan */}
       <div className="flex flex-col">
-        {mastery.items.map((item) => (
-          <MasteryRow
-            key={item.id}
-            label={item.label}
-            percent={item.percent}
-            status={item.status}
-            tone={item.tone}
-          />
-        ))}
+        {mastery.items.length === 0 ? (
+          <p className="py-6 text-center text-sm text-text-muted">
+            Belum ada data penguasaan topik. Selesaikan latihan untuk melihat perkembanganmu.
+          </p>
+        ) : (
+          mastery.items.map((item) => (
+            <MasteryRow
+              key={item.id}
+              label={item.label}
+              percent={item.percent}
+              status={item.status}
+              tone={item.tone}
+            />
+          ))
+        )}
       </div>
 
       {/* Footer: Catatan Kalibrasi & Link Analisis Detail */}
