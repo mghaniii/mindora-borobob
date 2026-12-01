@@ -5,3 +5,5 @@ export { default as MaterialRecommendation } from './components/MaterialRecommen
 export { default as RecommendationCard } from './components/RecommendationCard.jsx'
 export { default as LeaderboardWidget } from './components/LeaderboardWidget.jsx'
 export { default as useDashboardData } from './hooks/useDashboardData.js'
+export { LearningLevelProvider } from './hooks/LearningLevelProvider.jsx'
+export { useLearningLevel } from './hooks/LearningLevelContext.js'

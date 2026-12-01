@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import logoIcon from '../../assets/logo-icon.png'
 import { useAuth } from '../../features/auth'
+import { useLearningLevel } from '../../features/dashboard'
 import iconDashboard from '../../assets/sidebar/icon-dashboard-SD.svg?raw'
 import iconMateri from '../../assets/sidebar/icon-materi-SD.svg?raw'
 import iconLatihan from '../../assets/sidebar/icon-latihan-SD.svg?raw'
@@ -64,6 +65,23 @@ export function Sidebar({ className = "" }) {
   const location = useLocation()
   const navigate = useNavigate()
   const { logout } = useAuth()
+  const { level, isLoading, error } = useLearningLevel()
+  const progressPercent = level?.progressPercent ?? 0
+  const levelHeading = isLoading
+    ? 'Memuat level...'
+    : level ? `Level ${level.level}` : 'Level belum tersedia'
+  const levelTitle = isLoading
+    ? 'Mengambil status belajar'
+    : error ? 'Progres belum dapat dimuat' : level?.title || 'Status belajar'
+  const progressLabel = isLoading
+    ? 'Mengambil progres belajar'
+    : error
+      ? 'Coba lagi nanti'
+      : level?.isMaxLevel
+        ? 'Level maksimum tercapai'
+        : level
+          ? `${progressPercent}% menuju Level ${level.nextLevel}`
+          : 'Progres belum tersedia'
 
   const navItems = [
     {
@@ -166,10 +184,10 @@ export function Sidebar({ className = "" }) {
 
           <div className="flex flex-col">
             <h4 className="text-text-main text-lg font-bold leading-[26px]">
-              Level 3
+              {levelHeading}
             </h4>
             <p className="text-text-muted text-xs font-normal leading-[18px]">
-              Siswa Adaptif Mandiri
+              {levelTitle}
             </p>
           </div>
 
@@ -177,12 +195,12 @@ export function Sidebar({ className = "" }) {
           <div className="h-2 w-full bg-surface-muted rounded-full overflow-hidden relative">
             <div
               className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
-              style={{ width: '65%' }}
+              style={{ width: `${progressPercent}%` }}
             />
           </div>
 
           <p className="text-text-muted text-[11px] font-bold leading-3.5 tracking-[0.44px]">
-            65% menuju Level 4
+            {progressLabel}
           </p>
         </div>
 

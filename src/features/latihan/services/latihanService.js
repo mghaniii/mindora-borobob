@@ -1,20 +1,5 @@
 import { api } from '../../../services/api.js'
 
-export const DAILY_STATS = {
-  targetCompleted: 5,
-  targetTotal: 8,
-  streakDays: 3,
-  todayXp: 80,
-}
-
-export const TOPIK_OPTIONS = [
-  { id: 'all', label: 'Semua Topik SMA 11' },
-  { id: 'matriks', label: 'Matriks & SPLDV' },
-  { id: 'komposisi', label: 'Fungsi Komposisi' },
-  { id: 'kalkulus', label: 'Limit & Turunan' },
-  { id: 'statistika', label: 'Statistika Lanjut' },
-]
-
 export const SORT_OPTIONS = [
   { value: 'rekomendasi', label: 'Rekomendasi Pintar' },
   { value: 'terbaru', label: 'Latihan Terbaru' },
@@ -22,75 +7,124 @@ export const SORT_OPTIONS = [
   { value: 'durasi', label: 'Durasi Tersingkat' },
 ]
 
-export const LATIHAN_ITEMS = [
-  {
-    id: 'lat-1',
-    topikId: 'matriks',
-    title: 'Penjumlahan & Perkalian Skalar Matriks',
-    description: 'Pondasi ordo matriks, elemen seletak, serta sifat asosiatif dasar.',
-    questionsCount: 6,
-    durationMinutes: 8,
-    xpReward: 40,
-    tag: null,
-    iconType: 'matrix-grid',
-    actionButton: { label: 'Kerjakan', variant: 'primary', icon: 'arrow-right' },
-  },
-  {
-    id: 'lat-2',
-    topikId: 'matriks',
-    title: 'Determinan & Invers Matriks 2×2',
-    description: 'Perhitungan determinan, sifat matriks singular, dan rumus invers.',
-    questionsCount: 8,
-    durationMinutes: 12,
-    xpReward: 60,
-    tag: null,
-    iconType: 'matrix-determinant',
-    actionButton: { label: 'Mulai Drill', variant: 'drill', icon: 'play' },
-  },
-  {
-    id: 'lat-3',
-    topikId: 'matriks',
-    title: 'Aplikasi Matriks dalam SPLDV & Ekonomi',
-    description: 'Pemodelan konteks toko belanja dan sistem persamaan dua variabel.',
-    questionsCount: 5,
-    durationMinutes: 15,
-    xpReward: 75,
-    tag: null,
-    iconType: 'chart-trend',
-    actionButton: { label: 'Tantangan', variant: 'challenge', icon: 'external-link' },
-  },
-  {
-    id: 'lat-4',
-    topikId: 'matriks',
-    title: 'Evaluasi Kesalahan Tanda Negatif Invers',
-    description: 'Kaji ulang kesalahan peletakan tanda minus diagonal samping.',
-    questionsCount: 3,
-    questionsLabel: '3 Soal Ulang',
-    durationMinutes: 5,
-    xpReward: null,
-    tag: { label: 'Remediasi', variant: 'danger' },
-    iconType: 'warning-refresh',
-    actionButton: { label: 'Perbaiki', variant: 'neutral', icon: 'refresh' },
-  },
-]
-
-export const KUIS_HARIAN = {
-  badge: 'Kuis Adaptif Harian',
-  meta: '10 Soal • Estimasi 15 Menit',
-  title: 'Siap Evaluasi Pemahaman? Lanjut ke Kuis Harian: Matriks & Determinan 2×2',
-  actionLabel: 'Mulai Kuis Sekarang',
+const ACTION_BY_ICON = {
+  'matrix-determinant': { label: 'Mulai Drill', variant: 'drill', icon: 'play' },
+  'chart-trend': { label: 'Tantangan', variant: 'challenge', icon: 'external-link' },
+  'warning-refresh': { label: 'Perbaiki', variant: 'neutral', icon: 'refresh' },
 }
 
-export const PERFORMA_MATRIKS = {
-  accuracy: { label: 'Rata-Rata Akurasi', value: '88%', growth: '+6%' },
-  speed: { label: 'Kecepatan Rata-Rata', value: '1m 15s', unit: '/ soal' },
-  readiness: { label: 'Kesiapan Bab', value: '82%', statusBadge: 'Siap' },
+export function mapLatihanCatalogItem(item) {
+  return {
+    ...item,
+    topikId: item.topicSlug,
+    questionsCount: Number(item.questionsCount) || 0,
+    durationMinutes: Number(item.durationMinutes) || 0,
+    xpReward: item.xpReward === null || item.xpReward === undefined
+      ? null
+      : Number(item.xpReward),
+    actionButton: ACTION_BY_ICON[item.iconType] || {
+      label: 'Kerjakan',
+      variant: 'primary',
+      icon: 'arrow-right',
+    },
+  }
 }
 
-export const KUIS_HARIAN_ID = 'kuis-harian'
+export async function fetchLatihanCatalog(options) {
+  const response = await api.get('/latihan/catalog', options)
+  return response.data.map(mapLatihanCatalogItem)
+}
 
-export async function fetchKuisConfig(itemId) {
-  const response = await api.get(`/latihan/${encodeURIComponent(itemId)}/kuis`)
+export async function fetchLatihanDailyStats(options) {
+  const response = await api.get('/latihan/daily-stats', options)
+  return response.data
+}
+
+export async function fetchLatihanPerformance(options) {
+  const response = await api.get('/latihan/performance', options)
+  return response.data
+}
+
+export function getLatihanTopicOptions(items) {
+  const topics = new Map()
+  items.forEach((item) => {
+    if (item.topicSlug && !topics.has(item.topicSlug)) {
+      topics.set(item.topicSlug, { id: item.topicSlug, label: item.topicLabel })
+    }
+  })
+  return [
+    { id: 'all', label: 'Semua Topik SMA 11' },
+    ...Array.from(topics.values()),
+  ]
+}
+
+export function getFilteredLatihan({ items = [], activeTopik = 'all', sortBy = 'rekomendasi' }) {
+  const result = items.filter((item) => (
+    item.exerciseType === 'latihan' && (activeTopik === 'all' || item.topicSlug === activeTopik)
+  ))
+
+  if (sortBy === 'terbaru') {
+    result.sort((a, b) => {
+      const dateDifference = new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+      return dateDifference || a.id.localeCompare(b.id, undefined, { numeric: true })
+    })
+  } else if (sortBy === 'xp') {
+    result.sort((a, b) => (b.xpReward ?? -1) - (a.xpReward ?? -1))
+  } else if (sortBy === 'durasi') {
+    result.sort((a, b) => a.durationMinutes - b.durationMinutes)
+  }
+
+  return result
+}
+
+const formatDuration = (totalSeconds) => {
+  const seconds = Math.max(0, Math.round(totalSeconds))
+  if (seconds < 60) return `${seconds} detik`
+  const minutes = Math.floor(seconds / 60)
+  const remainder = seconds % 60
+  return remainder > 0 ? `${minutes}m ${remainder}d` : `${minutes} menit`
+}
+
+export function buildLatihanPerformance(rows) {
+  const totalQuestions = rows.reduce((total, row) => total + Number(row.totalQuestions || 0), 0)
+  const correctQuestions = rows.reduce((total, row) => total + Number(row.correctQuestions || 0), 0)
+  const attemptCount = rows.reduce((total, row) => total + Number(row.attemptCount || 0), 0)
+  const answeredCount = rows.reduce((total, row) => total + Number(row.answeredCount || 0), 0)
+  const totalTimeSpentSeconds = rows.reduce((total, row) => (
+    total + Number(row.totalTimeSpentSeconds || 0)
+  ), 0)
+  const averageSeconds = answeredCount > 0 ? totalTimeSpentSeconds / answeredCount : null
+  const accuracy = totalQuestions > 0 ? Math.round((correctQuestions / totalQuestions) * 100) : null
+  const readiness = accuracy === null
+    ? null
+    : accuracy >= 80
+      ? 'Siap'
+      : accuracy >= 60
+        ? 'Cukup Siap'
+        : 'Perlu Latihan'
+
+  return {
+    title: 'Performa Latihan',
+    accuracy: {
+      label: 'Rata-Rata Akurasi',
+      value: accuracy === null ? '—' : `${accuracy}%`,
+      detail: totalQuestions > 0 ? `${correctQuestions}/${totalQuestions} jawaban benar` : 'Belum ada attempt selesai',
+    },
+    speed: {
+      label: 'Kecepatan Rata-Rata',
+      value: averageSeconds === null ? '—' : formatDuration(averageSeconds),
+      unit: '/ soal',
+    },
+    readiness: {
+      label: 'Kesiapan Latihan',
+      value: readiness || '—',
+      detail: attemptCount > 0 ? `${attemptCount} attempt selesai` : 'Belum ada attempt selesai',
+    },
+  }
+}
+
+export async function fetchKuisConfig(itemId, options) {
+  const response = await api.get(`/latihan/${encodeURIComponent(itemId)}/kuis`, options)
   return response.data
 }
 

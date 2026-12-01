@@ -4,24 +4,22 @@ import React from 'react'
  * Komponen PerformaMatriksCard
  * Widget statistik performa materi matriks di bagian bawah halaman
  */
-export function PerformaMatriksCard({
-  accuracy = { label: 'Rata-Rata Akurasi', value: '88%', growth: '+6%' },
-  speed = { label: 'Kecepatan Rata-Rata', value: '1m 15s', unit: '/ soal' },
-  readiness = { label: 'Kesiapan Bab', value: '82%', statusBadge: 'Siap' },
-}) {
+export function PerformaMatriksCard({ performance }) {
+  if (!performance) return null
+
   return (
-    <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/70 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-left">
+    <div className="w-full bg-white p-5 sm:p-6 border border-slate-200/70 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-left">
       {/* Sisi Kiri: Ikon & Label Performa */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-violet-100 text-primary flex items-center justify-center">
+        <div className="w-8 h-8  text-primary flex items-center justify-center">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
             <line x1="18" y1="20" x2="18" y2="10" />
             <line x1="12" y1="20" x2="12" y2="4" />
             <line x1="6" y1="20" x2="6" y2="14" />
           </svg>
         </div>
-        <h3 className="text-zinc-900 text-base font-bold font-sans tracking-tight">
-          Performa Matriks
+        <h3 className="text-text-main text-base font-bold font-sans tracking-tight">
+          {performance.title}
         </h3>
       </div>
 
@@ -36,18 +34,16 @@ export function PerformaMatriksCard({
           </div>
           <div className="flex flex-col">
             <span className="text-[11px] font-medium text-slate-500 font-sans leading-tight">
-              {accuracy.label}
+              {performance.accuracy.label}
             </span>
             <div className="flex items-baseline gap-1 font-sans">
-              <span className="text-sm sm:text-base font-bold text-zinc-900">
-                {accuracy.value}
+              <span className="text-sm sm:text-base font-bold text-text-main">
+                {performance.accuracy.value}
               </span>
-              {accuracy.growth && (
-                <span className="text-xs font-bold text-emerald-600">
-                  ({accuracy.growth})
-                </span>
-              )}
             </div>
+            <span className="text-[11px] font-normal text-text-subtle font-sans">
+              {performance.accuracy.detail}
+            </span>
           </div>
         </div>
 
@@ -61,15 +57,15 @@ export function PerformaMatriksCard({
           </div>
           <div className="flex flex-col">
             <span className="text-[11px] font-medium text-slate-500 font-sans leading-tight">
-              {speed.label}
+              {performance.speed.label}
             </span>
             <div className="flex items-baseline gap-1 font-sans">
-              <span className="text-sm sm:text-base font-bold text-zinc-900">
-                {speed.value}
+              <span className="text-sm sm:text-base font-bold text-text-main">
+                {performance.speed.value}
               </span>
-              {speed.unit && (
-                <span className="text-xs font-normal text-slate-500">
-                  {speed.unit}
+              {performance.speed.unit && (
+                <span className="text-xs font-normal text-text-subtle">
+                  {performance.speed.unit}
                 </span>
               )}
             </div>
@@ -85,18 +81,16 @@ export function PerformaMatriksCard({
           </div>
           <div className="flex flex-col">
             <span className="text-[11px] font-medium text-slate-500 font-sans leading-tight">
-              {readiness.label}
+              {performance.readiness.label}
             </span>
             <div className="flex items-center gap-1.5 font-sans">
               <span className="text-sm sm:text-base font-bold text-primary">
-                {readiness.value}
+                {performance.readiness.value}
               </span>
-              {readiness.statusBadge && (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-primary">
-                  {readiness.statusBadge}
-                </span>
-              )}
             </div>
+            <span className="text-[11px] font-normal text-text-subtle font-sans">
+              {performance.readiness.detail}
+            </span>
           </div>
         </div>
       </div>

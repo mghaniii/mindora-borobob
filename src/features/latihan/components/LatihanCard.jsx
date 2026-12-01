@@ -44,20 +44,16 @@ const ICON_MAP = {
  * Kartu item latihan modular
  */
 export function LatihanCard({
-  title = 'Judul Latihan',
-  description = 'Deskripsi latihan konsep...',
-  questionsCount = 6,
+  title,
+  description,
+  questionsCount,
   questionsLabel = null,
-  durationMinutes = 8,
-  xpReward = 40,
+  durationMinutes,
+  xpReward,
   tag = null,
   icon = null,
   iconType = 'matrix-grid',
-  actionButton = {
-    label: 'Kerjakan',
-    variant: 'primary',
-    icon: 'arrow-right',
-  },
+  actionButton,
   onAction,
 }) {
   const resolvedIcon = icon || ICON_MAP[iconType] || iconPenjumlahan
@@ -68,7 +64,7 @@ export function LatihanCard({
     iconType === 'chart-trend' ||
     iconType === 'app-matriks-ekonomi'
 
-  const metaIconClass = isChallenge ? 'text-secondary' : 'text-[#5341CD]'
+  const metaIconClass = isChallenge ? 'text-secondary' : 'text-primary-dark'
 
   return (
     <div className="w-full bg-white p-6 sm:p-7 shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] hover:shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)] transition-all flex flex-col justify-between gap-6 text-left">
@@ -89,10 +85,10 @@ export function LatihanCard({
 
         {/* Judul & Deskripsi */}
         <div className="flex flex-col gap-1 min-w-0">
-          <h3 className="text-zinc-900 text-base sm:text-lg font-bold font-sans leading-snug">
+          <h3 className="text-text-main text-base sm:text-lg font-bold font-sans leading-snug">
             {title}
           </h3>
-          <p className="text-[#474554] text-xs font-normal leading-relaxed line-clamp-2">
+          <p className="text-text-muted text-xs font-normal leading-relaxed line-clamp-2">
             {description}
           </p>
         </div>
@@ -121,7 +117,7 @@ export function LatihanCard({
             <span
               className={`px-2.5 py-0.5  text-xs font-bold font-sans ${
                 isChallenge
-                  ? 'bg-orange-100 text-[#904D00]'
+                  ? 'bg-orange-100 text-xp-reward'
                   : 'bg-violet-100 text-primary'
               }`}
             >
@@ -162,7 +158,7 @@ export function LatihanCard({
                   <path d="M8 5v14l11-7z" />
                 </svg>
               }
-              className="w-full sm:w-auto !bg-[#5B4CD9] hover:!bg-indigo-700 font-sans text-xs sm:text-sm font-bold shadow-xs active:scale-[0.98]"
+              className="w-full sm:w-auto bg-primary-dark hover:bg-indigo-700 font-sans text-xs sm:text-sm font-bold shadow-xs active:scale-[0.98]"
             >
               {actionButton.label}
             </Button>

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { AuthButton } from './components/AuthButton.jsx'
 import { TextField } from './components/TextField'
 import { GoogleIcon } from './components/icons'
@@ -7,7 +6,6 @@ import { validateForgotPassword } from './validators'
 import { requestPasswordReset } from './authService'
 
 export function ForgotPasswordForm() {
-  const navigate = useNavigate()
   const [values, setValues] = useState({ email: '' })
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
@@ -37,8 +35,7 @@ export function ForgotPasswordForm() {
       return
     }
 
-    // Simulasi lokal: tidak ada email/OTP. Langsung ke halaman password baru.
-    navigate('/reset-password')
+    setNotice(result.message || 'Permintaan diterima. Jika email terdaftar, periksa email untuk tautan reset password.')
   }
 
   return (

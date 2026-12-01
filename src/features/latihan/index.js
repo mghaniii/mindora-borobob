@@ -12,6 +12,7 @@ import KuisActionBar from './components/kuis/KuisActionBar.jsx'
 import KuisConfirmModal from './components/kuis/KuisConfirmModal.jsx'
 import KuisResult from './components/kuis/KuisResult.jsx'
 import useLatihanKuis from './hooks/useLatihanKuis.js'
+import useLatihanData from './hooks/useLatihanData.js'
 
 export {
   LatihanDailyStats,
@@ -28,6 +29,7 @@ export {
   KuisConfirmModal,
   KuisResult,
   useLatihanKuis,
+  useLatihanData,
 }
 
 export * from './services/latihanService.js'

@@ -115,15 +115,9 @@ export function useDiagnosticLogic({ totalTimeSeconds = 600, onComplete } = {}) 
         totalTimeSpentSeconds,
         answers: answerRows,
       })
-      const localResult = {
-        ...serverResult,
-        score: serverResult.totalCorrect,
-        total: serverResult.totalQuestions ?? questions.length,
-        scorePercent: serverResult.score,
-      }
-      setCompletionResult(localResult)
+      setCompletionResult(serverResult)
       setIsFinished(true)
-      onComplete?.(localResult)
+      onComplete?.(serverResult)
     } catch (error) {
       setSubmitError(error)
     } finally {

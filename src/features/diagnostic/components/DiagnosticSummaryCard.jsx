@@ -91,6 +91,12 @@ function SummaryNote({
 export function DiagnosticSummaryCard({ summary }) {
   if (!summary) return null
 
+  const answeredPercent = summary.totalQuestions > 0
+    ? Math.round((summary.answeredCount / summary.totalQuestions) * 100)
+    : 0
+  const minutes = Math.floor(summary.timeSpentSeconds / 60)
+  const seconds = summary.timeSpentSeconds % 60
+
   return (
     <section className="w-full bg-white rounded-3xl shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] p-6 sm:p-8 flex flex-col gap-6">
       <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
@@ -106,8 +112,11 @@ export function DiagnosticSummaryCard({ summary }) {
             {summary.readiness} • {summary.phase}
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold font-rubik text-text-main">
-            {summary.levelTitle}
+            {summary.correctCount}/{summary.totalQuestions} Jawaban Benar
           </h2>
+          <p className="text-sm sm:text-base text-text-muted font-sans leading-relaxed">
+            {summary.answeredCount}/{summary.totalQuestions} soal terjawab ({answeredPercent}%) • {minutes}m {seconds}s
+          </p>
           <p className="text-sm sm:text-base text-text-muted font-sans leading-relaxed">
             Evaluasi adaptif terakhir diselesaikan pada {summary.lastCompletedAt}.
           </p>
@@ -118,15 +127,19 @@ export function DiagnosticSummaryCard({ summary }) {
       <div className="flex flex-col sm:flex-row items-stretch gap-4">
         <SummaryNote
           badge="Kekuatan Utama"
-          label={summary.strength.label}
-          value={`${summary.strength.percent}% Tingkat Penguasaan`}
+          label={summary.strength?.label || 'Belum ada domain ≥80%'}
+          value={summary.strength
+            ? `${summary.strength.percent}% • ${summary.strength.correctCount}/${summary.strength.totalQuestions} benar`
+            : 'Belum terukur'}
           icon={iconKekuatan}
           tone="primary"
         />
         <SummaryNote
           badge="Perlu Latihan"
-          label={summary.weakness.label}
-          value={`${summary.weakness.percent}% Tingkat Penguasaan`}
+          label={summary.weakness?.label || 'Tidak ada kelemahan signifikan'}
+          value={summary.weakness
+            ? `${summary.weakness.percent}% • ${summary.weakness.correctCount}/${summary.weakness.totalQuestions} benar`
+            : 'Semua domain ≥80%'}
           icon={iconPerluLatihan}
           tone="warning"
         />

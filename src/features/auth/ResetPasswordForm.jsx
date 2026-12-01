@@ -7,7 +7,7 @@ import { GoogleIcon } from './components/icons'
 import { validateResetPassword } from './validators'
 import { completePasswordReset } from './authService'
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ token }) {
   const navigate = useNavigate()
   const [values, setValues] = useState({ password: '', confirmPassword: '' })
   const [errors, setErrors] = useState({})
@@ -38,7 +38,7 @@ export function ResetPasswordForm() {
     if (Object.keys(nextErrors).length > 0) return
 
     setIsSubmitting(true)
-    const result = await completePasswordReset({ password: values.password })
+    const result = await completePasswordReset({ token, password: values.password })
     setIsSubmitting(false)
 
     if (result.ok) {
@@ -97,7 +97,7 @@ export function ResetPasswordForm() {
           disabled={isSubmitting || Boolean(success)}
           className="mt-8"
         >
-          {isSubmitting ? 'Memproses...' : 'Masuk'}
+          {isSubmitting ? 'Memproses...' : 'Simpan Password'}
         </AuthButton>
       </form>
 

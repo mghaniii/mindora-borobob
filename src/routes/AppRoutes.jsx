@@ -16,7 +16,15 @@ import ResetPassword from '../pages/ResetPassword'
 import Profile from '../pages/Profile'
 
 function ProtectedRoute({ children }) {
-  const { isLoggedIn } = useAuth()
+  const { isLoggedIn, isAuthLoading } = useAuth()
+
+  if (isAuthLoading) {
+    return (
+      <output className="flex min-h-screen items-center justify-center bg-surface-bg text-text-muted">
+        Memeriksa sesi...
+      </output>
+    )
+  }
 
   if (!isLoggedIn) {
     return <Navigate to="/login" replace />

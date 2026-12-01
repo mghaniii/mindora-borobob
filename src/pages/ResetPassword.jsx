@@ -1,16 +1,14 @@
-
-import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
-import {
-  AuthLayout,
-  ResetPasswordForm,
-  getResetRequest,
-  useAuth,
-} from '../features/auth'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { AuthLayout, ResetPasswordForm, useAuth } from '../features/auth'
 
 export default function ResetPassword() {
-  const { user, isLoggedIn } = useAuth()
-  const [request] = useState(() => getResetRequest())
+  const { user, isLoggedIn, isAuthLoading } = useAuth()
+  const [searchParams] = useSearchParams()
+  const token = searchParams.get('token')
+
+  if (isAuthLoading) {
+    return <output className="flex min-h-screen items-center justify-center">Memeriksa sesi...</output>
+  }
 
   if (isLoggedIn) {
     return (
@@ -21,7 +19,7 @@ export default function ResetPassword() {
     )
   }
 
-  if (!request) {
+  if (!token) {
     return <Navigate to="/forgot-password" replace />
   }
 
@@ -39,7 +37,7 @@ export default function ResetPassword() {
         </>
       }
     >
-      <ResetPasswordForm />
+      <ResetPasswordForm token={token} />
     </AuthLayout>
   )
 }
