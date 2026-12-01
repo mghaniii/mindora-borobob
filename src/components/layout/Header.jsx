@@ -9,13 +9,13 @@ import { useStore } from '../../store'
  */
 export function Header({
   userName: userNameProp,
-  userGrade = 'Kelas 2 SMA',
+  userGrade = '',
   userAvatar = null,
-  notificationCount = 2,
   onSearch,
 }) {
   const { state } = useStore()
-  const userName = userNameProp ?? state.user?.name ?? 'Budi Pratama'
+  const userName = userNameProp ?? state.user?.name ?? ''
+  const avatar = userAvatar ?? state.user?.avatar ?? null
   const initials = userName
     .split(' ')
     .filter(Boolean)
@@ -73,28 +73,15 @@ export function Header({
               d="M8 23.5833V21.75H9.83333V15.3333C9.83333 14.0653 10.2153 12.9385 10.9792 11.9531C11.7431 10.9677 12.7361 10.3222 13.9583 10.0167V9.375C13.9583 8.99306 14.092 8.6684 14.3594 8.40104C14.6267 8.13368 14.9514 8 15.3333 8C15.7153 8 16.0399 8.13368 16.3073 8.40104C16.5747 8.6684 16.7083 8.99306 16.7083 9.375V10.0167C17.9306 10.3222 18.9236 10.9677 19.6875 11.9531C20.4514 12.9385 20.8333 14.0653 20.8333 15.3333V21.75H22.6667V23.5833H8V23.5833M15.3333 16.7083V16.7083V16.7083V16.7083V16.7083V16.7083V16.7083V16.7083V16.7083M15.3333 26.3333C14.8292 26.3333 14.3976 26.1538 14.0385 25.7948C13.6795 25.4358 13.5 25.0042 13.5 24.5H17.1667C17.1667 25.0042 16.9872 25.4358 16.6281 25.7948C16.2691 26.1538 15.8375 26.3333 15.3333 26.3333V26.3333M11.6667 21.75H19V15.3333C19 14.325 18.641 13.4618 17.9229 12.7438C17.2049 12.0257 16.3417 11.6667 15.3333 11.6667C14.325 11.6667 13.4618 12.0257 12.7438 12.7438C12.0257 13.4618 11.6667 14.325 11.6667 15.3333V21.75V21.75"
               fill="#474554"
             />
-            {/* Titik Indikator Notifikasi Oranye */}
-            {notificationCount > 0 && (
-              <rect
-                x="15"
-                y="6"
-                width="10"
-                height="10"
-                rx="5"
-                fill="#FFA048"
-                stroke="#FFFFFF"
-                strokeWidth="1.5"
-              />
-            )}
           </svg>
         </button>
 
         {/* Lencana profil pengguna: Avatar di KIRI, Nama & Kelas di KANAN (sesuai Header bagian.svg) */}
         <div className="flex items-center gap-3 pl-1">
           {/* Foto Profil (Avatar) di sebelah KIRI */}
-          {userAvatar ? (
+          {avatar ? (
             <img
-              src={userAvatar}
+              src={avatar}
               alt={userName}
               className="w-10 h-10 rounded-full object-cover ring-2 ring-[#E4DFFF] shadow-xs"
             />

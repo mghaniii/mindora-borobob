@@ -5,14 +5,12 @@ import { PasswordField } from '../auth/components/PasswordField'
 import { AuthButton } from '../auth/components/AuthButton.jsx'
 import { useAuth } from '../auth'
 import { validateEditProfile, validateChangePassword } from '../auth/validators'
-import { savePreferences } from '../auth/authService'
 
 const alertClass =
   'mt-4 rounded-xl bg-wrong px-4 py-3 text-sm font-medium text-[#93000A]'
 
 /* ---------------------------- Edit Profil ---------------------------- */
-export function EditProfileModal({ user, extras, isDemo, onClose, onSaved }) {
-  const { updateProfile } = useAuth()
+export function EditProfileModal({ user, extras, onClose, onSaved, onUpdate }) {
   const [values, setValues] = useState({
     name: user.name,
     email: user.email,
@@ -31,12 +29,12 @@ export function EditProfileModal({ user, extras, isDemo, onClose, onSaved }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    const nextErrors = validateEditProfile(values, { isDemo })
+    const nextErrors = validateEditProfile(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
     setIsSubmitting(true)
-    const result = await updateProfile(values)
+    const result = await onUpdate(values)
     setIsSubmitting(false)
 
     if (!result.ok) {
@@ -55,7 +53,6 @@ export function EditProfileModal({ user, extras, isDemo, onClose, onSaved }) {
           name="name"
           label="Nama Lengkap"
           autoComplete="name"
-          disabled={isDemo}
           value={values.name}
           onChange={handleChange}
           error={errors.name}
@@ -67,16 +64,10 @@ export function EditProfileModal({ user, extras, isDemo, onClose, onSaved }) {
           label="Email"
           autoComplete="email"
           className="mt-5"
-          disabled={isDemo}
           value={values.email}
           onChange={handleChange}
           error={errors.email}
         />
-        {isDemo && (
-          <p className="mt-2 text-sm text-text-muted">
-            Nama dan email akun demo tidak dapat diubah. Deskripsi diri tetap bisa diubah.
-          </p>
-        )}
 
         <div className="mt-5">
           <label
@@ -120,7 +111,7 @@ export function EditProfileModal({ user, extras, isDemo, onClose, onSaved }) {
 }
 
 /* --------------------------- Ubah Password --------------------------- */
-export function ChangePasswordModal({ isDemo, onClose, onSaved }) {
+export function ChangePasswordModal({ onClose, onSaved }) {
   const { changePassword } = useAuth()
   const [values, setValues] = useState({
     currentPassword: '',
@@ -156,23 +147,12 @@ export function ChangePasswordModal({ isDemo, onClose, onSaved }) {
       else setSubmitError(result.error)
       return
     }
-    onSaved('Password berhasil diubah.')
+    onSaved('Password berhasil diubah. Sesi lain telah keluar.')
   }
 
   return (
     <Modal title="Ubah Sandi" onClose={onClose}>
-      {isDemo ? (
-        <>
-          <p className="text-sm leading-6">
-            Password akun demo tidak dapat diubah. Daftarkan akun sendiri untuk
-            mencoba fitur ini.
-          </p>
-          <AuthButton onClick={onClose} className="mt-6">
-            Mengerti
-          </AuthButton>
-        </>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate>
           <PasswordField
             id="currentPassword"
             name="currentPassword"
@@ -216,7 +196,6 @@ export function ChangePasswordModal({ isDemo, onClose, onSaved }) {
             {isSubmitting ? 'Menyimpan...' : 'Simpan Password'}
           </AuthButton>
         </form>
-      )}
     </Modal>
   )
 }
@@ -224,12 +203,15 @@ export function ChangePasswordModal({ isDemo, onClose, onSaved }) {
 /* ------------------------ Target Belajar Harian ----------------------- */
 const GOAL_OPTIONS = [10, 15, 20, 30, 45, 60]
 
-export function DailyGoalModal({ extras, onClose, onSaved }) {
+export function DailyGoalModal({ extras, onClose, onSaved, onUpdatePreferences }) {
   const [minutes, setMinutes] = useState(extras.dailyGoalMinutes)
   const [error, setError] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
 
-  const handleSave = () => {
-    const result = savePreferences({ dailyGoalMinutes: minutes })
+  const handleSave = async () => {
+    setIsSaving(true)
+    const result = await onUpdatePreferences({ dailyGoalMinutes: minutes })
+    setIsSaving(false)
     if (!result.ok) return setError(result.error)
     onSaved('Target belajar harian disimpan.')
   }
@@ -259,22 +241,25 @@ export function DailyGoalModal({ extras, onClose, onSaved }) {
           {error}
         </p>
       )}
-      <AuthButton onClick={handleSave} className="mt-6">
-        Simpan
+      <AuthButton onClick={handleSave} disabled={isSaving} className="mt-6">
+        {isSaving ? 'Menyimpan...' : 'Simpan'}
       </AuthButton>
     </Modal>
   )
 }
 
 /* -------------------------- Notifikasi Pengingat ------------------------ */
-export function ReminderModal({ extras, onClose, onSaved }) {
+export function ReminderModal({ extras, onClose, onSaved, onUpdatePreferences }) {
   const [enabled, setEnabled] = useState(extras.reminderEnabled)
   const [time, setTime] = useState(extras.reminderTime)
   const [error, setError] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (enabled && !time) return setError('Jam pengingat wajib diisi.')
-    const result = savePreferences({ reminderEnabled: enabled, reminderTime: time })
+    setIsSaving(true)
+    const result = await onUpdatePreferences({ reminderEnabled: enabled, reminderTime: time })
+    setIsSaving(false)
     if (!result.ok) return setError(result.error)
     onSaved('Pengaturan pengingat disimpan.')
   }
@@ -312,7 +297,7 @@ export function ReminderModal({ extras, onClose, onSaved }) {
       </div>
 
       <p className="mt-3 text-sm text-text-muted">
-        Di versi demo, pengaturan ini hanya disimpan. Belum ada notifikasi yang dikirim.
+        Pengaturan tersimpan di akun. Pengiriman notifikasi belum diaktifkan.
       </p>
 
       {error && (
@@ -320,8 +305,8 @@ export function ReminderModal({ extras, onClose, onSaved }) {
           {error}
         </p>
       )}
-      <AuthButton onClick={handleSave} className="mt-6">
-        Simpan
+      <AuthButton onClick={handleSave} disabled={isSaving} className="mt-6">
+        {isSaving ? 'Menyimpan...' : 'Simpan'}
       </AuthButton>
     </Modal>
   )

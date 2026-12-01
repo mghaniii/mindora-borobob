@@ -1,5 +1,5 @@
 import React from 'react'
-import { TOPIK_OPTIONS, SORT_OPTIONS } from '../services/latihanService'
+import { SORT_OPTIONS } from '../services/latihanService'
 
 /**
  * Komponen LatihanFilter
@@ -10,6 +10,9 @@ export function LatihanFilter({
   onSelectTopik,
   sortBy = 'rekomendasi',
   onSortChange,
+  topicOptions = [],
+  phase = '',
+  title = 'Latihan & Penguatan Konsep',
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -17,9 +20,11 @@ export function LatihanFilter({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Badge Fase & Kurikulum */}
         <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="px-3 py-1 rounded-full text-xs font-bold font-sans bg-violet-100 text-primary">
-            Fase F • Matematika Lanjut
-          </span>
+          {phase && (
+            <span className="px-3 py-1 rounded-full text-xs font-bold font-sans bg-violet-100 text-primary">
+              {phase}
+            </span>
+          )}
           <span className="text-xs font-medium text-slate-500 font-sans">
             Kurikulum Merdeka
           </span>
@@ -47,12 +52,12 @@ export function LatihanFilter({
 
       {/* 2. Judul Utama Bab */}
       <h1 className="text-zinc-900 text-2xl sm:text-3xl font-extrabold font-sans tracking-tight">
-        Latihan & Penguatan Konsep Matriks
+        {title}
       </h1>
 
       {/* 3. Tab Filter Kategori (Pill Rounded-Full) */}
       <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none">
-        {TOPIK_OPTIONS.map((topik) => {
+        {topicOptions.map((topik) => {
           const isActive = activeTopik === topik.id
           return (
             <button
@@ -62,7 +67,7 @@ export function LatihanFilter({
               className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-sans text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 isActive
                   ? 'bg-primary text-white shadow-xs font-bold'
-                  : 'bg-white  text-[#474554] hover:bg-slate-50'
+                  : 'bg-white text-text-muted hover:bg-slate-50'
               }`}
             >
               {topik.label}

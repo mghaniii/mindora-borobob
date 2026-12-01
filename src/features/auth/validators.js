@@ -90,7 +90,7 @@ export function validateChangePassword({
   return errors
 }
 
-export function validateEditProfile({ name, email, bio }, { isDemo = false } = {}) {
+export function validateEditProfile({ name, email }) {
   const errors = {}
 
   if (!name.trim()) {

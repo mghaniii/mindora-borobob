@@ -11,7 +11,7 @@ function getInitials(name) {
   )
 }
 
-export function ProfileHeader({ name, grade = 'Kelas 2 SMA' }) {
+export function ProfileHeader({ name, grade = '' }) {
   return (
     <header className="sticky top-0 z-30 flex h-24 items-center justify-between gap-4 bg-surface-bg/90 pt-1.5 pr-6 pl-6 backdrop-blur-md sm:pr-8">
       {/* Kolom pencarian */}
@@ -39,7 +39,6 @@ export function ProfileHeader({ name, grade = 'Kelas 2 SMA' }) {
           className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#474554] transition-colors hover:bg-slate-200/60"
         >
           <BellIcon size={22} />
-          <span className="absolute top-2 right-2.5 h-2.5 w-2.5 rounded-full bg-[#FFA048] ring-2 ring-surface-bg" />
         </button>
 
         <div className="flex items-center gap-3">

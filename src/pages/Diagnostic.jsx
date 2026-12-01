@@ -12,7 +12,6 @@ import {
 } from '../features/diagnostic'
 import Button from '../components/common/Button'
 import { useAuth } from '../features/auth'
-import { saveDiagnosticResult } from '../features/auth/authService'
 
 export default function Diagnostic() {
   const navigate = useNavigate()
@@ -24,7 +23,6 @@ export default function Diagnostic() {
   const diagnostic = useDiagnosticLogic({
     totalTimeSeconds: 600,
     onComplete: (result) => {
-      saveDiagnosticResult(result)
       markDiagnosticCompleted()
       setSubmissionResult(result)
       setCurrentStep('result')
@@ -158,7 +156,7 @@ export default function Diagnostic() {
                 <div className="flex flex-col">
                   <span className="text-xs text-text-subtle font-normal font-rubik">Skor Diagnostik</span>
                   <span className="text-lg font-bold text-text-main font-rubik">
-                    {submissionResult?.scorePercent ?? 0}%
+                    {submissionResult?.score ?? 0}%
                   </span>
                 </div>
                 <div className="h-8 w-px bg-slate-200" />

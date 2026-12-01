@@ -2,16 +2,20 @@ import { Link, Navigate } from 'react-router-dom'
 import { AuthLayout, LoginForm, useAuth } from '../features/auth'
 
 export default function Login() {
-  const { user, isLoggedIn } = useAuth()
+  const { user, isLoggedIn, isAuthLoading } = useAuth()
 
-if (isLoggedIn) {
-  return (
-    <Navigate
-      to={user?.hasCompletedDiagnostic ? '/dashboard' : '/diagnostic'}
-      replace
-    />
-  )
-}
+  if (isAuthLoading) {
+    return <output className="flex min-h-screen items-center justify-center">Memeriksa sesi...</output>
+  }
+
+  if (isLoggedIn) {
+    return (
+      <Navigate
+        to={user?.hasCompletedDiagnostic ? '/dashboard' : '/diagnostic'}
+        replace
+      />
+    )
+  }
 
   return (
     <AuthLayout

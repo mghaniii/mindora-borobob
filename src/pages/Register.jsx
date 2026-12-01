@@ -3,7 +3,11 @@ import { Link, Navigate } from 'react-router-dom'
 import { AuthLayout, RegisterForm, useAuth } from '../features/auth'
 
 export default function Register() {
-  const { user, isLoggedIn } = useAuth()
+  const { user, isLoggedIn, isAuthLoading } = useAuth()
+
+  if (isAuthLoading) {
+    return <output className="flex min-h-screen items-center justify-center">Memeriksa sesi...</output>
+  }
 
   if (isLoggedIn) {
     return (
