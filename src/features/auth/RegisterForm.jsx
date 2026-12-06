@@ -1,9 +1,9 @@
 
 import { useState } from 'react'
 import { AuthButton } from './components/AuthButton.jsx'
+import { GoogleAuthButton } from './components/GoogleAuthButton'
 import { TextField } from './components/TextField'
 import { PasswordField } from './components/PasswordField'
-import { GoogleIcon } from './components/icons'
 import { validateRegister } from './validators'
 import { useAuth } from './useAuth'
 
@@ -17,7 +17,6 @@ export function RegisterForm() {
   })
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
-  const [notice, setNotice] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (event) => {
@@ -123,21 +122,7 @@ export function RegisterForm() {
         <span className="flex-1 border-t-[0.5px] border-[#95999A]" />
       </div>
 
-      <AuthButton
-        variant="outline"
-        onClick={() =>
-          setNotice('Daftar dengan Google belum tersedia di versi demo ini.')
-        }
-      >
-        <GoogleIcon />
-        Lanjutkan dengan Google
-      </AuthButton>
-
-      {notice && (
-        <p role="status" className="mt-3 text-center text-sm text-text-muted">
-          {notice}
-        </p>
-      )}
+      <GoogleAuthButton disabled={isSubmitting} />
     </>
   )
 }

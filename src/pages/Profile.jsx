@@ -35,7 +35,7 @@ import { ProfileHeader } from '../features/profile/ProfileHeader'
 
 function getInitials(name) {
   return (
-    name
+    String(name || '')
       .split(' ')
       .filter(Boolean)
       .slice(0, 2)
@@ -83,13 +83,17 @@ function ProfileContent() {
 
   const currentUser = profile?.user ?? user
   const extras = {
-    bio: currentUser.bio ?? '',
-    dailyGoalTarget: currentUser.dailyGoalTarget,
-    dailyGoalMinutes: currentUser.dailyGoalMinutes,
-    reminderEnabled: currentUser.reminderEnabled,
-    reminderTime: currentUser.reminderTime,
+    bio: currentUser?.bio ?? '',
+    dailyGoalTarget: currentUser?.dailyGoalTarget ?? 8,
+    dailyGoalMinutes: Number.isFinite(currentUser?.dailyGoalMinutes)
+      ? currentUser.dailyGoalMinutes
+      : 20,
+    reminderEnabled: Boolean(currentUser?.reminderEnabled),
+    reminderTime: currentUser?.reminderTime || '19:00',
   }
   const level = learningLevel?.level ?? null
+  const levelTitle = learningLevel?.title ?? null
+  const hasPassword = Boolean(currentUser?.hasPassword)
   const accuracyPercent = stats?.accuracyPercent
   const hasAccuracy = Number.isFinite(accuracyPercent)
 
@@ -234,10 +238,15 @@ function ProfileContent() {
                 <h2 className="font-rubik text-2xl leading-8 font-semibold text-[#161D1F]">
                   {currentUser.name}
                 </h2>
-                <div className="mt-2.5 flex flex-col items-start gap-2.5">
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF3F5] px-3 py-0.5 text-xs leading-4">
                     <GraduationIcon size={14} className="text-primary" /> {currentUser.kelas || 'Kelas belum diatur'}
                   </span>
+                  {levelTitle && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF3F5] px-3 py-0.5 text-xs leading-4 font-medium text-[#474554]">
+                      <SparklesIcon size={13} className="text-[#E07B1A]" /> {levelTitle}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-3 text-sm leading-[22px] text-[#474554] italic">
                   {extras.bio ? `“${extras.bio}”` : 'Belum ada deskripsi diri.'}
@@ -337,11 +346,21 @@ function ProfileContent() {
                   <div className={`${row} px-3 py-3`}>
                     <div>
                       <p className="text-[11px] leading-4 font-semibold text-[#474554]">Kata Sandi</p>
-                      <p className="text-sm leading-5 tracking-[0.25em]">••••••••••••</p>
+                      {hasPassword ? (
+                        <p className="text-sm leading-5 tracking-[0.25em]">••••••••••••</p>
+                      ) : (
+                        <p className="text-sm leading-5 text-[#474554]">Belum diatur</p>
+                      )}
                     </div>
-                    <button type="button" onClick={() => setModal('password')} className={linkBtn}>
-                      Ubah Sandi
-                    </button>
+                    {hasPassword ? (
+                      <button type="button" onClick={() => setModal('password')} className={linkBtn}>
+                        Ubah Sandi
+                      </button>
+                    ) : (
+                      <Link to="/create-password" className={linkBtn}>
+                        Buat Sandi
+                      </Link>
+                    )}
                   </div>
 
                   <button

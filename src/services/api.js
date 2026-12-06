@@ -25,7 +25,7 @@ const getAuthToken = () => localStorage.getItem(AUTH_TOKEN_STORAGE_KEY)
 /**
  * Permintaan HTTP dasar dengan batas waktu, header otentikasi, dan normalisasi error.
  */
-async function request(method, path, { body = null, params = null, timeoutMs = DEFAULT_TIMEOUT_MS, signal = null } = {}) {
+async function request(method, path, { body = null, params = null, headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS, signal = null } = {}) {
   const url = new URL(`${API_BASE_URL}${path}`)
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
@@ -52,6 +52,7 @@ async function request(method, path, { body = null, params = null, timeoutMs = D
         // memicu preflight CORS saat frontend dan backend beda origin.
         ...(body ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...headers,
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     })

@@ -90,16 +90,20 @@ export function validateChangePassword({
   return errors
 }
 
-export function validateEditProfile({ name, email }) {
+export function validateEditProfile({ name, email, kelas = '' }) {
   const errors = {}
 
-  if (!name.trim()) {
+  if (!String(name || '').trim()) {
     errors.name = 'Nama lengkap wajib diisi.'
   }
 
-  const emailError = validateEmail(email)
+  const emailError = validateEmail(String(email || ''))
   if (emailError) {
     errors.email = emailError
+  }
+
+  if (String(kelas || '').trim().length > 40) {
+    errors.kelas = 'Kelas maksimal 40 karakter.'
   }
 
   return errors

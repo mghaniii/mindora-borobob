@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AuthButton } from './AuthButton.jsx'
+import { GoogleAuthButton } from './GoogleAuthButton'
+import { PasswordField } from './PasswordField'
+import { validateResetPassword } from '../validators'
+import { useAuth } from '../useAuth'
+
+export function CreatePasswordForm() {
+  const navigate = useNavigate()
+  const { createPassword, user } = useAuth()
+  const [values, setValues] = useState({ password: '', confirmPassword: '' })
+  const [errors, setErrors] = useState({})
+  const [submitError, setSubmitError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    if (!success) return undefined
+    const timer = setTimeout(() => navigate('/profile', { replace: true }), 1200)
+    return () => clearTimeout(timer)
+  }, [success, navigate])
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setValues((prev) => ({ ...prev, [name]: value }))
+    setErrors((prev) => ({ ...prev, [name]: '' }))
+    setSubmitError('')
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+
+    const nextErrors = validateResetPassword(values)
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    setIsSubmitting(true)
+    const result = await createPassword({ password: values.password })
+    setIsSubmitting(false)
+
+    if (result.ok) {
+      setSuccess('Password berhasil dibuat. Mengalihkan ke Profil...')
+      return
+    }
+
+    setSubmitError(result.error)
+  }
+
+  return (
+    <>
+      <h1 className="text-[32px] leading-10 font-extrabold">Buat password baru</h1>
+      <p className="mt-3.5 text-base leading-6">Jangan di lupain lagi ya!</p>
+
+      <form onSubmit={handleSubmit} noValidate className="mt-8">
+        <PasswordField
+          id="password"
+          name="password"
+          label="Password Baru"
+          placeholder="Buat password minimal 8 karakter"
+          autoComplete="new-password"
+          value={values.password}
+          onChange={handleChange}
+          error={errors.password}
+        />
+
+        <PasswordField
+          id="confirmPassword"
+          name="confirmPassword"
+          label="Konfirmasi Password"
+          placeholder="Ulangi password anda"
+          autoComplete="new-password"
+          className="mt-5"
+          value={values.confirmPassword}
+          onChange={handleChange}
+          error={errors.confirmPassword}
+        />
+
+        {submitError && (
+          <p role="alert" className="mt-4 rounded-xl bg-wrong px-4 py-3 text-sm font-medium text-[#93000A]">
+            {submitError}
+          </p>
+        )}
+
+        {success && (
+          <output className="mt-4 block rounded-xl bg-[#E6F4EA] px-4 py-3 text-sm font-medium text-[#1E4620]">
+            {success}
+          </output>
+        )}
+
+        <AuthButton
+          type="submit"
+          disabled={isSubmitting || Boolean(success)}
+          className="mt-8"
+        >
+          {isSubmitting ? 'Memproses...' : 'Simpan Password'}
+        </AuthButton>
+      </form>
+
+      <div className="my-5 flex items-center gap-4 text-sm leading-5">
+        <span className="flex-1 border-t-[0.5px] border-[#95999A]" />
+        <span>atau</span>
+        <span className="flex-1 border-t-[0.5px] border-[#95999A]" />
+      </div>
+
+      <GoogleAuthButton
+        mode={user ? 'link' : 'login'}
+        disabled={isSubmitting || Boolean(success)}
+      />
+    </>
+  )
+}

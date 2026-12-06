@@ -13,7 +13,31 @@ import Latihan from '../pages/Latihan'
 import LatihanKuis from '../pages/LatihanKuis'
 import ForgotPassword from '../pages/ForgotPassword'
 import ResetPassword from '../pages/ResetPassword'
+import CreatePassword from '../pages/CreatePassword'
 import Profile from '../pages/Profile'
+
+function FallbackRedirect() {
+  const { user, isLoggedIn, isAuthLoading } = useAuth()
+
+  if (isAuthLoading) {
+    return (
+      <output className="flex min-h-screen items-center justify-center bg-surface-bg text-text-muted">
+        Memeriksa sesi...
+      </output>
+    )
+  }
+
+  if (isLoggedIn) {
+    return (
+      <Navigate
+        to={user?.hasCompletedDiagnostic ? '/dashboard' : '/diagnostic'}
+        replace
+      />
+    )
+  }
+
+  return <Navigate to="/login" replace />
+}
 
 function ProtectedRoute({ children }) {
   const { isLoggedIn, isAuthLoading } = useAuth()
@@ -47,6 +71,14 @@ export default function AppRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route
+        path="/create-password"
+        element={
+          <ProtectedRoute>
+            <CreatePassword />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/profile"
         element={
@@ -111,6 +143,7 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route path="*" element={<FallbackRedirect />} />
     </Routes>
   )
 }

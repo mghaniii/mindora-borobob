@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AuthButton } from './components/AuthButton.jsx'
+import { GoogleAuthButton } from './components/GoogleAuthButton'
 import { TextField } from './components/TextField'
-import { GoogleIcon } from './components/icons'
 import { validateForgotPassword } from './validators'
 import { requestPasswordReset } from './authService'
 
@@ -78,15 +78,7 @@ export function ForgotPasswordForm() {
         <span className="flex-1 border-t-[0.5px] border-[#95999A]" />
       </div>
 
-      <AuthButton
-        variant="outline"
-        onClick={() =>
-          setNotice('Masuk dengan Google belum tersedia di versi demo ini.')
-        }
-      >
-        <GoogleIcon />
-        Lanjutkan dengan Google
-      </AuthButton>
+      <GoogleAuthButton disabled={isSubmitting} />
       {notice && (
         <p role="status" className="mt-3 text-center text-sm text-text-muted">
           {notice}

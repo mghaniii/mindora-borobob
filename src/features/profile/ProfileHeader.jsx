@@ -2,7 +2,7 @@ import { SearchIcon, BellIcon } from './ProfileIcons'
 
 function getInitials(name) {
   return (
-    name
+    String(name || '')
       .split(' ')
       .filter(Boolean)
       .slice(0, 2)
