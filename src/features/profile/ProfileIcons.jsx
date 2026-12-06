@@ -160,3 +160,9 @@ export const LockIcon = (p) => (
     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
   </Svg>
 )
+
+export const MenuIcon = (p) => (
+  <Svg {...p}>
+    <path d="M4 6h16M4 12h16M4 18h16" />
+  </Svg>
+)
