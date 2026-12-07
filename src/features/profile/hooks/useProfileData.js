@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../auth'
-import { useStore } from '../../../store'
 import {
   fetchDiagnosticSummary,
   fetchProfile,
@@ -11,8 +10,7 @@ import {
 const toErrorMessage = (error) => error?.data?.message || 'Data profil gagal dimuat.'
 
 export function useProfileData() {
-  const { user, logout } = useAuth()
-  const { setState } = useStore()
+  const { user, logout, updateUser } = useAuth()
   const userId = user?.id ?? null
   const [reloadKey, setReloadKey] = useState(0)
   const [data, setData] = useState({
@@ -29,19 +27,40 @@ export function useProfileData() {
     const controller = new AbortController()
     const options = { signal: controller.signal }
 
-    Promise.all([
+    Promise.allSettled([
       fetchProfile(options),
       fetchDiagnosticSummary(options).then((response) => response.data),
-    ])
-      .then(([profile, diagnostic]) => {
-        if (controller.signal.aborted) return
-        setData({ userId, profile, diagnostic, status: 'ready', error: null })
+    ]).then(([profileResult, diagnosticResult]) => {
+      if (controller.signal.aborted) return
+
+      if (profileResult.status === 'rejected') {
+        const error = profileResult.reason
+        if (error?.name === 'AbortError') return
+        if (error?.status === 401) {
+          logout()
+          return
+        }
+        setData((prev) => ({
+          ...prev,
+          userId,
+          status: 'error',
+          error: toErrorMessage(error),
+        }))
+        return
+      }
+
+      const diagnostic = diagnosticResult.status === 'fulfilled'
+        ? diagnosticResult.value
+        : null
+
+      setData({
+        userId,
+        profile: profileResult.value,
+        diagnostic,
+        status: 'ready',
+        error: null,
       })
-      .catch((error) => {
-        if (controller.signal.aborted) return
-        if (error.status === 401) logout()
-        setData((prev) => ({ ...prev, userId, status: 'error', error: toErrorMessage(error) }))
-      })
+    })
 
     return () => controller.abort()
   }, [userId, reloadKey, logout])
@@ -57,7 +76,7 @@ export function useProfileData() {
         ...prev,
         profile: prev.profile ? { ...prev.profile, user: updatedUser } : prev.profile,
       }))
-      setState((prev) => ({ ...prev, user: updatedUser }))
+      updateUser(updatedUser)
       return { ok: true }
     } catch (error) {
       return {
@@ -66,7 +85,7 @@ export function useProfileData() {
         error: toErrorMessage(error),
       }
     }
-  }, [setState])
+  }, [updateUser])
 
   const updatePreferences = useCallback(async (values) => {
     try {
@@ -75,12 +94,12 @@ export function useProfileData() {
         ...prev,
         profile: prev.profile ? { ...prev.profile, user: updatedUser } : prev.profile,
       }))
-      setState((prev) => ({ ...prev, user: updatedUser }))
+      updateUser(updatedUser)
       return { ok: true }
     } catch (error) {
       return { ok: false, error: toErrorMessage(error) }
     }
-  }, [setState])
+  }, [updateUser])
 
   const isCurrentUser = data.userId === userId
 

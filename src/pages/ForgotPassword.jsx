@@ -7,7 +7,11 @@ import {
 } from '../features/auth'
 
 export default function ForgotPassword() {
-  const { user, isLoggedIn } = useAuth()
+  const { user, isLoggedIn, isAuthLoading } = useAuth()
+
+  if (isAuthLoading) {
+    return <output className="flex min-h-screen items-center justify-center">Memeriksa sesi...</output>
+  }
 
   if (isLoggedIn) {
     return (

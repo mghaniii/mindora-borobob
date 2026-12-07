@@ -12,9 +12,10 @@ const alertClass =
 /* ---------------------------- Edit Profil ---------------------------- */
 export function EditProfileModal({ user, extras, onClose, onSaved, onUpdate }) {
   const [values, setValues] = useState({
-    name: user.name,
-    email: user.email,
-    bio: extras.bio,
+    name: user.name ?? '',
+    email: user.email ?? '',
+    kelas: user.kelas ?? '',
+    bio: extras.bio ?? '',
   })
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
@@ -67,6 +68,16 @@ export function EditProfileModal({ user, extras, onClose, onSaved, onUpdate }) {
           value={values.email}
           onChange={handleChange}
           error={errors.email}
+        />
+        <TextField
+          id="kelas"
+          name="kelas"
+          label="Kelas"
+          placeholder="Contoh: Kelas 2 SMA"
+          className="mt-5"
+          value={values.kelas}
+          onChange={handleChange}
+          error={errors.kelas}
         />
 
         <div className="mt-5">
@@ -204,7 +215,9 @@ export function ChangePasswordModal({ onClose, onSaved }) {
 const GOAL_OPTIONS = [10, 15, 20, 30, 45, 60]
 
 export function DailyGoalModal({ extras, onClose, onSaved, onUpdatePreferences }) {
-  const [minutes, setMinutes] = useState(extras.dailyGoalMinutes)
+  const [minutes, setMinutes] = useState(
+    Number.isFinite(extras.dailyGoalMinutes) ? extras.dailyGoalMinutes : 20,
+  )
   const [error, setError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
@@ -250,8 +263,8 @@ export function DailyGoalModal({ extras, onClose, onSaved, onUpdatePreferences }
 
 /* -------------------------- Notifikasi Pengingat ------------------------ */
 export function ReminderModal({ extras, onClose, onSaved, onUpdatePreferences }) {
-  const [enabled, setEnabled] = useState(extras.reminderEnabled)
-  const [time, setTime] = useState(extras.reminderTime)
+  const [enabled, setEnabled] = useState(Boolean(extras.reminderEnabled))
+  const [time, setTime] = useState(extras.reminderTime || '19:00')
   const [error, setError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 

@@ -1,4 +1,5 @@
 import { api, ApiError } from '../../services/api'
+import { requestGoogleAuthCode } from './googleOAuth'
 
 const TOKEN_KEY = 'auth_token'
 const LEGACY_KEYS = [
@@ -75,9 +76,90 @@ export async function register({ name, email, password }) {
   }
 }
 
-export function logout() {
+export function mergeUserState(prevUser, nextUser) {
+  if (!nextUser) return null
+  return {
+    ...prevUser,
+    ...nextUser,
+    hasCompletedDiagnostic:
+      nextUser.hasCompletedDiagnostic ?? prevUser?.hasCompletedDiagnostic ?? false,
+    hasPassword: nextUser.hasPassword ?? prevUser?.hasPassword ?? false,
+    isGoogleLinked: nextUser.isGoogleLinked ?? prevUser?.isGoogleLinked ?? false,
+  }
+}
+
+export function clearAuthStorage() {
   purgeLegacyPersonalData()
   localStorage.removeItem(TOKEN_KEY)
+}
+
+export function logout() {
+  if (hasAuthToken()) {
+    api.post('/auth/logout').catch(() => {})
+  }
+  clearAuthStorage()
+}
+
+export async function loginWithGoogle() {
+  try {
+    const code = await requestGoogleAuthCode()
+    const data = await api.post(
+      '/auth/google',
+      { code },
+      { headers: { 'X-Requested-With': 'XMLHttpRequest' } },
+    )
+    return { ok: true, user: persistSession(data) }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof ApiError
+        ? error.data?.message || 'Login dengan Google gagal. Coba lagi.'
+        : error?.message || 'Login dengan Google gagal. Coba lagi.',
+    }
+  }
+}
+
+export async function linkGoogleAccount() {
+  try {
+    const code = await requestGoogleAuthCode()
+    const data = await api.post(
+      '/auth/google/link',
+      { code },
+      { headers: { 'X-Requested-With': 'XMLHttpRequest' } },
+    )
+    return {
+      ok: true,
+      user: data?.user ?? null,
+      message: data?.message || 'Akun Google berhasil dihubungkan.',
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof ApiError
+        ? error.data?.message || 'Gagal menghubungkan akun Google.'
+        : error?.message || 'Gagal menghubungkan akun Google.',
+    }
+  }
+}
+
+export async function createPassword({ password }) {
+  try {
+    const data = await api.post('/auth/create-password', {
+      password,
+      newPassword: password,
+    })
+    const user = data?.token ? persistSession(data) : data?.user ?? null
+    return {
+      ok: true,
+      user,
+      message: data?.message || 'Password berhasil dibuat.',
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error: errorMessage(error, 'Password gagal dibuat. Coba lagi.'),
+    }
+  }
 }
 
 export async function changePassword({ currentPassword, newPassword }) {

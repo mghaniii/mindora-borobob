@@ -35,7 +35,7 @@ import { ProfileHeader } from '../features/profile/ProfileHeader'
 
 function getInitials(name) {
   return (
-    name
+    String(name || '')
       .split(' ')
       .filter(Boolean)
       .slice(0, 2)
@@ -54,7 +54,6 @@ const card = 'rounded bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]'
 const row = 'flex items-center justify-between gap-4 rounded-sm bg-[#EDF3F5]'
 const linkBtn =
   'cursor-pointer text-[13px] leading-5 font-semibold text-primary hover:text-primary-dark'
-const pagePad = 'pr-6 pl-6 sm:pr-8'
 
 export default function Profile() {
   const { isLoggedIn } = useAuth()
@@ -79,17 +78,22 @@ function ProfileContent() {
   } = useProfileData()
   const { level: learningLevel, isLoading: isLevelLoading } = useLearningLevel()
   const [modal, setModal] = useState(null)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [notice, setNotice] = useState('')
 
   const currentUser = profile?.user ?? user
   const extras = {
-    bio: currentUser.bio ?? '',
-    dailyGoalTarget: currentUser.dailyGoalTarget,
-    dailyGoalMinutes: currentUser.dailyGoalMinutes,
-    reminderEnabled: currentUser.reminderEnabled,
-    reminderTime: currentUser.reminderTime,
+    bio: currentUser?.bio ?? '',
+    dailyGoalTarget: currentUser?.dailyGoalTarget ?? 8,
+    dailyGoalMinutes: Number.isFinite(currentUser?.dailyGoalMinutes)
+      ? currentUser.dailyGoalMinutes
+      : 20,
+    reminderEnabled: Boolean(currentUser?.reminderEnabled),
+    reminderTime: currentUser?.reminderTime || '19:00',
   }
   const level = learningLevel?.level ?? null
+  const levelTitle = learningLevel?.title ?? null
+  const hasPassword = Boolean(currentUser?.hasPassword)
   const accuracyPercent = stats?.accuracyPercent
   const hasAccuracy = Number.isFinite(accuracyPercent)
 
@@ -158,13 +162,31 @@ function ProfileContent() {
   const hasDiagnostic = currentUser.hasCompletedDiagnostic || Boolean(diagnostic)
 
   return (
-    <div className="flex min-h-screen bg-surface-bg font-sans text-(color:--color-shadow)">
+    <div className="flex h-screen overflow-hidden bg-surface-bg font-sans text-(color:--color-shadow)">
       <Sidebar />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <ProfileHeader name={currentUser.name} grade={currentUser.kelas} />
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <button
+            type="button"
+            aria-label="Tutup menu navigasi"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 bg-black/40"
+          />
+          <div className="relative z-10 h-full">
+            <Sidebar className="flex! h-full w-72 max-w-[82vw]" />
+          </div>
+        </div>
+      )}
 
-        <main className={`flex-1 pb-10 ${pagePad}`}>
+      <div className="flex h-screen min-w-0 flex-1 flex-col overflow-y-auto">
+        <ProfileHeader
+          name={currentUser.name}
+          grade={currentUser.kelas}
+          onOpenMenu={() => setIsMobileMenuOpen(true)}
+        />
+
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-2 pb-10 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2.5 text-[13px] leading-5">
             <Link to="/dashboard" className="flex items-center gap-1.5 hover:text-primary">
               <HomeIcon size={16} /> Beranda
@@ -175,25 +197,25 @@ function ProfileContent() {
 
           <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="font-rubik text-[32px] leading-10 font-bold tracking-tight text-[#161D1F]">
+              <h1 className="font-rubik text-2xl leading-tight font-bold tracking-tight text-[#161D1F] sm:text-[28px] lg:text-[32px] lg:leading-10">
                 Profil Siswa
               </h1>
               <p className="mt-1.5 text-[13px] leading-5">
                 Kelola akun, preferensi belajar adaptif, dan ringkasan capaian matematikanmu.
               </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex w-full flex-wrap gap-3 sm:w-auto">
               <button
                 type="button"
                 onClick={() => setModal('edit')}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-2xl bg-white px-5 text-sm font-semibold text-primary shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:bg-[#F1EEFF]"
+                className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-semibold text-primary shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:bg-[#F1EEFF] sm:flex-initial"
               >
                 <PencilIcon size={16} /> Edit Profil
               </button>
               <button
                 type="button"
                 onClick={() => setModal('report')}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-2xl bg-[#FFA048] px-5 text-sm font-semibold text-white hover:brightness-95"
+                className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FFA048] px-5 text-sm font-semibold text-white hover:brightness-95 sm:flex-initial"
               >
                 <ShareIcon size={16} /> Bagikan Rapor
               </button>
@@ -219,10 +241,10 @@ function ProfileContent() {
             </output>
           )}
 
-          <section className={`${card} mt-6 flex flex-wrap items-center justify-between gap-6 p-8`}>
-            <div className="flex min-w-0 flex-wrap items-start gap-5">
-              <div className="relative h-[110px] w-[110px] shrink-0">
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-primary/10 font-rubik text-4xl font-bold text-primary ring-4 ring-[#E4DFFF]">
+          <section className={`${card} mt-6 flex flex-col gap-6 p-5 sm:p-6 lg:p-8 xl:flex-row xl:items-center xl:justify-between`}>
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <div className="relative h-20 w-20 shrink-0 sm:h-24 sm:w-24 lg:h-[110px] lg:w-[110px]">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-primary/10 font-rubik text-2xl font-bold text-primary ring-4 ring-[#E4DFFF] sm:text-3xl lg:text-4xl">
                   {getInitials(currentUser.name)}
                 </div>
                 <span className="absolute -right-1 -bottom-1 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[11px] leading-4 font-bold whitespace-nowrap text-white ring-2 ring-white">
@@ -230,14 +252,19 @@ function ProfileContent() {
                 </span>
               </div>
 
-              <div className="max-w-[300px] min-w-0">
-                <h2 className="font-rubik text-2xl leading-8 font-semibold text-[#161D1F]">
+              <div className="min-w-0 flex-1 max-w-xl">
+                <h2 className="font-rubik text-xl leading-7 font-semibold text-[#161D1F] sm:text-2xl sm:leading-8">
                   {currentUser.name}
                 </h2>
-                <div className="mt-2.5 flex flex-col items-start gap-2.5">
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF3F5] px-3 py-0.5 text-xs leading-4">
                     <GraduationIcon size={14} className="text-primary" /> {currentUser.kelas || 'Kelas belum diatur'}
                   </span>
+                  {levelTitle && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF3F5] px-3 py-0.5 text-xs leading-4 font-medium text-[#474554]">
+                      <SparklesIcon size={13} className="text-[#E07B1A]" /> {levelTitle}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-3 text-sm leading-[22px] text-[#474554] italic">
                   {extras.bio ? `“${extras.bio}”` : 'Belum ada deskripsi diri.'}
@@ -245,29 +272,29 @@ function ProfileContent() {
               </div>
             </div>
 
-            <div className="rounded-sm bg-[#E8EFF1] p-4">
-              <div className="flex flex-wrap justify-center gap-3">
+            <div className="w-full rounded-sm bg-[#E8EFF1] p-3 sm:p-4 xl:w-auto">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {statItems.map((item) => (
                   <div
                     key={item.label}
-                    className="flex h-[116px] w-[90px] flex-col items-center justify-center rounded-sm bg-white px-2 text-center"
+                    className="flex min-h-[108px] flex-col items-center justify-center rounded-sm bg-white px-2.5 py-3 text-center xl:min-w-[92px]"
                   >
                     <span className={`flex h-8 w-8 items-center justify-center rounded-full ${item.tint}`}>
                       {item.icon}
                     </span>
-                    <span className="mt-2 font-rubik text-xl leading-7 font-medium whitespace-nowrap">
+                    <span className="mt-2 font-rubik text-lg leading-7 font-medium whitespace-nowrap sm:text-xl">
                       {item.value}
                     </span>
-                    <span className="w-[60px] text-xs leading-4 text-[#474554]">{item.label}</span>
+                    <span className="text-xs leading-4 text-[#474554]">{item.label}</span>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <div className="mt-8 grid items-start gap-x-8 gap-y-6 lg:grid-cols-[7fr_10fr]">
+          <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:mt-8 lg:grid-cols-[7fr_10fr] xl:gap-8">
             <div className="flex flex-col gap-6">
-              <section className={`${card} p-6`}>
+              <section className={`${card} p-5 sm:p-6`}>
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E4DFFF] text-primary">
                     <SlidersIcon size={18} />
@@ -315,7 +342,7 @@ function ProfileContent() {
                 </div>
               </section>
 
-              <section className={`${card} p-6`}>
+              <section className={`${card} p-5 sm:p-6`}>
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8EFF1]">
                     <ShieldIcon size={18} />
@@ -337,11 +364,21 @@ function ProfileContent() {
                   <div className={`${row} px-3 py-3`}>
                     <div>
                       <p className="text-[11px] leading-4 font-semibold text-[#474554]">Kata Sandi</p>
-                      <p className="text-sm leading-5 tracking-[0.25em]">••••••••••••</p>
+                      {hasPassword ? (
+                        <p className="text-sm leading-5 tracking-[0.25em]">••••••••••••</p>
+                      ) : (
+                        <p className="text-sm leading-5 text-[#474554]">Belum diatur</p>
+                      )}
                     </div>
-                    <button type="button" onClick={() => setModal('password')} className={linkBtn}>
-                      Ubah Sandi
-                    </button>
+                    {hasPassword ? (
+                      <button type="button" onClick={() => setModal('password')} className={linkBtn}>
+                        Ubah Sandi
+                      </button>
+                    ) : (
+                      <Link to="/create-password" className={linkBtn}>
+                        Buat Sandi
+                      </Link>
+                    )}
                   </div>
 
                   <button
@@ -355,13 +392,13 @@ function ProfileContent() {
               </section>
             </div>
 
-            <section className={`${card} p-7`}>
+            <section className={`${card} p-5 sm:p-6 lg:p-7`}>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E4DFFF] text-primary">
                     <ChartIcon size={18} />
                   </span>
-                  <div className="max-w-[240px]">
+                  <div className="min-w-0">
                     <h2 className="font-rubik text-lg leading-[25px] font-medium">
                       Hasil Tes Diagnostik Matematika
                     </h2>
@@ -371,7 +408,7 @@ function ProfileContent() {
                   </div>
                 </div>
                 {diagnostic && (
-                  <span className="flex w-[170px] shrink-0 items-center gap-2 rounded-3xl bg-[#FFDFC0] px-4 py-1.5 text-[13px] leading-[18px] font-semibold">
+                  <span className="inline-flex w-fit max-w-full shrink-0 items-center gap-2 rounded-3xl bg-[#FFDFC0] px-4 py-1.5 text-[13px] leading-[18px] font-semibold">
                     <BadgeCheckIcon size={20} className="shrink-0" />
                     <span>
                       {diagnostic.score} / {diagnostic.maxScore} &bull; {diagnostic.readiness}
@@ -426,18 +463,18 @@ function ProfileContent() {
                 </div>
               )}
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 {hasDiagnostic ? (
                   <Link
                     to="/diagnostic"
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-[#E8EDF0] px-5 text-[13px] font-medium hover:bg-[#DDE5E8]"
+                    className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#E8EDF0] px-5 text-[13px] font-medium hover:bg-[#DDE5E8] sm:h-9 sm:w-auto"
                   >
                     <RefreshIcon size={18} /> Tes Ulang Diagnostik
                   </Link>
                 ) : (
                   <Link
                     to="/diagnostic"
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-white hover:bg-primary-dark"
+                    className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-white hover:bg-primary-dark sm:h-9 sm:w-auto"
                   >
                     Mulai Tes Diagnostik <ArrowRightIcon size={16} />
                   </Link>
@@ -447,7 +484,7 @@ function ProfileContent() {
                   <button
                     type="button"
                     onClick={() => setModal('report')}
-                    className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#2B1FA8] px-5 text-[13px] font-semibold text-white hover:bg-[#241A8C]"
+                    className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2B1FA8] px-5 text-[13px] font-semibold text-white hover:bg-[#241A8C] sm:h-9 sm:w-auto"
                   >
                     Lihat Rapor Lengkap <ArrowRightIcon size={16} />
                   </button>

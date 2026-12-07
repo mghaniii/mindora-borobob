@@ -1,10 +1,28 @@
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { AuthLayout, ResetPasswordForm, useAuth } from '../features/auth'
+
+function extractHashToken() {
+  const hash = window.location.hash.replace(/^#/, '')
+  if (!hash) return ''
+  return new URLSearchParams(hash).get('token') || ''
+}
 
 export default function ResetPassword() {
   const { user, isLoggedIn, isAuthLoading } = useAuth()
   const [searchParams] = useSearchParams()
-  const token = searchParams.get('token')
+  const [hashToken] = useState(() => extractHashToken())
+  const token = hashToken || searchParams.get('token') || ''
+
+  useEffect(() => {
+    if (hashToken && window.location.hash) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`,
+      )
+    }
+  }, [hashToken])
 
   if (isAuthLoading) {
     return <output className="flex min-h-screen items-center justify-center">Memeriksa sesi...</output>
