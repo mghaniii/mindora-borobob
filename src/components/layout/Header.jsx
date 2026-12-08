@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useStore } from '../../store'
 
 /**
@@ -11,9 +12,28 @@ export function Header({
   userName: userNameProp,
   userGrade = '',
   userAvatar = null,
-  onSearch,
 }) {
   const { state } = useStore()
+  const navigate = useNavigate()
+  const inputRef = useRef(null)
+  const [query, setQuery] = useState('')
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const term = query.trim()
+    navigate(term ? `/materi?search=${encodeURIComponent(term)}` : '/materi')
+  }
+
+  useEffect(() => {
+    const focusSearch = (event) => {
+      if (event.key === 'k' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault()
+        inputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', focusSearch)
+    return () => window.removeEventListener('keydown', focusSearch)
+  }, [])
   const userName = userNameProp ?? state.user?.name ?? ''
   const avatar = userAvatar ?? state.user?.avatar ?? null
   const initials = userName
@@ -27,7 +47,12 @@ export function Header({
     <header className="h-[96px] w-full bg-surface-bg/90 backdrop-blur-md px-6 sm:px-8 pt-4 pb-3 flex items-center justify-end gap-5 sticky top-0 z-30 transition-all">
       {/* Kolom pencarian dengan pintasan Ctrl + K */}
       <div className="flex-1 max-w-md relative">
-        <div className="relative flex items-center">
+        <form
+          onSubmit={handleSubmit}
+          role="search"
+          aria-label="Cari materi"
+          className="relative flex items-center"
+        >
           {/* Ikon Kaca Pembesar Pencarian */}
           <svg
             className="w-4 h-4 text-text-subtle absolute left-3.5 pointer-events-none"
@@ -43,16 +68,24 @@ export function Header({
             />
           </svg>
           <input
+            ref={inputRef}
             type="text"
+            name="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="Cari materi atau topik..."
-            onChange={(e) => onSearch && onSearch(e.target.value)}
             className="w-full h-11 pl-10 pr-20 bg-white border border-slate-200/80 rounded-xl text-xs font-normal text-text-main placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-card transition-all"
           />
           {/* Badge Pintasan Tombol Ctrl + K */}
-          <div className="absolute right-2.5 hidden sm:flex items-center px-2 py-1 bg-[#E8EFF1] rounded-md text-[11px] font-medium text-[#474554]">
+          <button
+            type="button"
+            onClick={() => inputRef.current?.focus()}
+            aria-label="Fokus pencarian dengan pintasan Ctrl + K"
+            className="absolute right-2.5 hidden sm:flex items-center px-2 py-1 bg-[#E8EFF1] rounded-md text-[11px] font-medium text-[#474554] cursor-pointer"
+          >
             <span>Ctrl + K</span>
-          </div>
-        </div>
+          </button>
+        </form>
       </div>
 
       {/* Bagian aksi kanan: Notifikasi & Profil pengguna */}

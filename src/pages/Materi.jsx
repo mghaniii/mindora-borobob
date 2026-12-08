@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Sidebar from '../components/layout/Sidebar.jsx'
 import Header from '../components/layout/Header.jsx'
 import {
@@ -16,9 +16,15 @@ export default function Materi() {
   const { logout } = useAuth()
   const materi = useMateriData()
   const [activeTab, setActiveTab] = useState('all')
-  const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [sortBy, setSortBy] = useState('rekomendasi')
+
+  // Sumber pencarian adalah query param agar header & baris pencarian halaman selalu sinkron
+  const [searchParams, setSearchParams] = useSearchParams()
+  const searchQuery = searchParams.get('search') ?? ''
+  const setSearchQuery = (value) => {
+    setSearchParams(value ? { search: value } : {}, { replace: true })
+  }
 
   useEffect(() => {
     if (materi.error?.status === 401) {
