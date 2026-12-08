@@ -15,6 +15,7 @@ import ForgotPassword from '../pages/ForgotPassword'
 import ResetPassword from '../pages/ResetPassword'
 import CreatePassword from '../pages/CreatePassword'
 import Profile from '../pages/Profile'
+import Streak from '../pages/Streak'
 
 function FallbackRedirect() {
   const { user, isLoggedIn, isAuthLoading } = useAuth()
@@ -92,6 +93,14 @@ export default function AppRoutes() {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/streak"
+        element={
+          <ProtectedRoute>
+            <Streak />
           </ProtectedRoute>
         }
       />
