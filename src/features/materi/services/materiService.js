@@ -103,6 +103,11 @@ export async function fetchMaterials() {
   return response.data.map(mapMaterialToCard)
 }
 
+export async function fetchMaterialModules(materialId) {
+  const response = await api.get(`/materials/${encodeURIComponent(materialId)}/modules`)
+  return response.data
+}
+
 export async function updateMaterialProgress(materialId, payload) {
   const response = await api.patch(
     `/materials/${encodeURIComponent(materialId)}/progress`,

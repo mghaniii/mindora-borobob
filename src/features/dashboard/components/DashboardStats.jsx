@@ -2,7 +2,7 @@ import React from 'react'
 import iconFire from '../../../assets/icon-fire-dashboard.svg'
 import iconCheck from '../../../assets/icon-check-dashboard.svg'
 
-export function DashboardStats({ streakDays, totalXp, completedModules }) {
+export function DashboardStats({ streakDays, totalXp, completedModules, onStreakClick }) {
   // Daftar data metrik ringkasan (Streak, XP, dan Modul Selesai)
   const stats = [
     {
@@ -41,24 +41,33 @@ export function DashboardStats({ streakDays, totalXp, completedModules }) {
 
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4">
-      {stats.map((item) => (
-        <div
-          key={item.id}
-          className="p-5 bg-white rounded-2xl border border-slate-100/80 shadow-card flex items-center gap-4"
-        >
-          <div className={`w-12 h-12 ${item.iconBg} rounded-[48px] flex items-center justify-center shrink-0`}>
-            {item.icon}
-          </div>
-          <div className="flex flex-col">
-            <span className="text-gray-500 text-xs font-medium font-sans">
-              {item.title}
-            </span>
-            <span className="text-zinc-900 text-lg font-bold font-sans">
-              {item.value} {item.subValue && <span className="text-xs font-normal text-gray-500 block sm:inline">{item.subValue}</span>}
-            </span>
-          </div>
-        </div>
-      ))}
+      {stats.map((item) => {
+        const clickable = item.id === 'streak' && typeof onStreakClick === 'function'
+        const cardClass = `p-5 bg-white rounded-2xl border border-slate-100/80 shadow-card flex items-center gap-4 transition-all ${clickable ? 'cursor-pointer hover:border-primary/40 hover:shadow-[0px_0px_12px_0px_rgba(108,92,231,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 text-left' : ''}`
+        const content = (
+          <>
+            <div className={`w-12 h-12 ${item.iconBg} rounded-[48px] flex items-center justify-center shrink-0`}>
+              {item.icon}
+            </div>
+            <div className="flex flex-col">
+              <span className="text-gray-500 text-xs font-medium font-sans">
+                {item.title}
+              </span>
+              <span className="text-zinc-900 text-lg font-bold font-sans">
+                {item.value} {item.subValue && <span className="text-xs font-normal text-gray-500 block sm:inline">{item.subValue}</span>}
+              </span>
+            </div>
+          </>
+        )
+        if (clickable) {
+          return (
+            <button type="button" key={item.id} onClick={onStreakClick} className={cardClass}>
+              {content}
+            </button>
+          )
+        }
+        return <div key={item.id} className={cardClass}>{content}</div>
+      })}
     </div>
   )
 }
