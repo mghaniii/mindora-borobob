@@ -64,6 +64,7 @@ export default function Dashboard() {
 
   const openMaterials = () => navigate('/materi')
   const openMaterial = (materialId) => navigate(`/materi/${encodeURIComponent(materialId)}`)
+  const openStreak = () => navigate('/streak')
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface-bg font-sans">
@@ -97,6 +98,7 @@ export default function Dashboard() {
                 streakDays={summary.streakDays}
                 totalXp={summary.totalXp}
                 completedModules={summary.completedModules}
+                onStreakClick={openStreak}
               />
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
