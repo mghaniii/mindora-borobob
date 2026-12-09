@@ -1,6 +1,6 @@
 
 import { Link, Navigate } from 'react-router-dom'
-import { AuthLayout, RegisterForm, useAuth } from '../features/auth'
+import { AuthAnnouncement, AuthLayout, RegisterForm, useAuth } from '../features/auth'
 
 export default function Register() {
   const { user, isLoggedIn, isAuthLoading } = useAuth()
@@ -32,6 +32,7 @@ export default function Register() {
         </>
       }
     >
+      <AuthAnnouncement />
       <RegisterForm />
     </AuthLayout>
   )

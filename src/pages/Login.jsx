@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom'
-import { AuthLayout, LoginForm, useAuth } from '../features/auth'
+import { AuthAnnouncement, AuthLayout, LoginForm, useAuth } from '../features/auth'
 
 export default function Login() {
   const { user, isLoggedIn, isAuthLoading } = useAuth()
@@ -31,6 +31,7 @@ export default function Login() {
         </>
       }
     >
+      <AuthAnnouncement />
       <LoginForm />
     </AuthLayout>
   )

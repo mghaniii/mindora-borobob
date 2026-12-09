@@ -13,8 +13,9 @@ import { useAuth } from '../features/auth'
 
 export default function Materi() {
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
   const materi = useMateriData()
+  const kelasUser = user?.kelas?.trim()
   const [activeTab, setActiveTab] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
   const [sortBy, setSortBy] = useState('rekomendasi')
@@ -90,7 +91,7 @@ export default function Materi() {
                 <path d="M6 12v5c3 3 9 3 12 0v-5" />
               </svg>
               <span className="text-xs font-bold font-sans text-slate-800">
-                Kurikulum Merdeka • Kelas 2 SMA
+                Kurikulum Merdeka{kelasUser ? ` • ${kelasUser}` : ''}
               </span>
             </div>
           </div>

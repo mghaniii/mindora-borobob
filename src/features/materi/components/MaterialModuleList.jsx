@@ -45,7 +45,7 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
 
       <div className="flex flex-col gap-2">
         <h4 className="text-base font-bold text-text-main">{item.title}</h4>
-        <p className="text-sm text-text-muted leading-relaxed">{item.summary}</p>
+        <p className="text-sm text-text-muted leading-relaxed whitespace-pre-line">{item.summary}</p>
       </div>
 
       {item.keyFormula && (
@@ -68,7 +68,7 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
           <span className="text-[11px] font-bold uppercase tracking-wider text-correct-dark">
             Pembahasan
           </span>
-          <p className="text-sm text-text-main leading-relaxed">{item.exampleSolution}</p>
+          <p className="text-sm text-text-main leading-relaxed whitespace-pre-line">{item.exampleSolution}</p>
         </div>
       </div>
 
