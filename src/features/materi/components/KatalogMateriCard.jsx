@@ -22,7 +22,6 @@ export function KatalogMateriCard({
   lockHighlight = '',
   exercisesCount = 8,
   durationMinutes = null,
-  xpReward = 0,
   score = null,
   actionButton = {
     label: 'Mulai Bab Ini',
@@ -74,7 +73,7 @@ export function KatalogMateriCard({
           </div>
         )}
 
-        {/* Status: Siap Dipelajari (+XP Reward) */}
+        {/* Status: Siap Dipelajari */}
         {statusType === 'ready' && (
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between text-xs">
@@ -133,12 +132,6 @@ export function KatalogMateriCard({
             <img src={iconJam} alt="Waktu" className="w-3.5 h-3.5 opacity-75" />
             <span>{durationMinutes} Menit</span>
           </div>
-        )}
-
-        {xpReward > 0 && (
-          <span className="text-xp-reward text-[11px] leading-none font-extrabold font-sans tracking-tight whitespace-nowrap">
-            +{xpReward} XP Reward
-          </span>
         )}
 
         {/* Skor Jika Tuntas */}

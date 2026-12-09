@@ -49,7 +49,6 @@ export function KatalogMateriGrid({ items = [], onAction, onReset }) {
           lockHighlight={mat.lockHighlight}
           exercisesCount={mat.exercisesCount}
           durationMinutes={mat.durationMinutes}
-          xpReward={mat.xpReward}
           score={mat.score}
           actionButton={mat.actionButton}
           onAction={() => onAction && onAction(mat)}

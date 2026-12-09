@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import Sidebar from '../components/layout/Sidebar.jsx'
 import Header from '../components/layout/Header.jsx'
 import { MaterialModuleList, useMaterialDetail } from '../features/materi'
-import { ClockIcon, SparkIcon } from '../features/materi/components/ModuleIcons.jsx'
+import { ClockIcon } from '../features/materi/components/ModuleIcons.jsx'
 import { useAuth } from '../features/auth'
 
 export default function MateriDetail() {
@@ -99,10 +99,6 @@ export default function MateriDetail() {
               <span className="inline-flex items-center gap-1.5 text-text-muted">
                 <ClockIcon className="w-4 h-4 text-primary" />
                 {material.durationMinutes} menit
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-text-muted">
-                <SparkIcon className="w-4 h-4 text-secondary" />
-                {material.xpReward} XP
               </span>
               <span className="inline-flex items-center gap-1.5 text-text-muted">
                 <ClockIcon className="w-4 h-4 text-primary" />
