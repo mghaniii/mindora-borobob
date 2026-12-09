@@ -2,6 +2,8 @@ import { api } from '../../../services/api'
 import thumbnailAljabar from '../../../assets/materi/thumbnail-aljabar-materi.svg'
 import thumbnailGeometri from '../../../assets/materi/thumbnail-geometri-materi.svg'
 import thumbnailStatistika from '../../../assets/materi/thumbnail-statistika-materi.svg'
+import bannerOperasiCampuran from '../../../assets/banner-operasi-campuran.svg'
+import bannerBilanganBulat from '../../../assets/banner-bilangan-bulat.svg'
 
 const CATEGORY_VISUALS = {
   aljabar: {
@@ -32,6 +34,15 @@ const DEFAULT_VISUAL = {
   image: null,
 }
 
+const MATERIAL_VISUALS = {
+  'mat-1': {
+    image: bannerOperasiCampuran,
+  },
+  'mat-2': {
+    image: bannerBilanganBulat,
+  },
+}
+
 const getDashboardData = async (path, options) => {
   const response = await api.get(path, options)
   return response.data
@@ -56,6 +67,7 @@ export const getMaterialRecommendations = async () => {
   return items.map((item) => ({
     ...item,
     ...(CATEGORY_VISUALS[item.categoryFilter] || DEFAULT_VISUAL),
+    ...MATERIAL_VISUALS[item.id],
   }))
 }
 
