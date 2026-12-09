@@ -61,7 +61,6 @@ export function mapMaterialToCard(item) {
   const progress = Number(item.progress) || 0
   const completedSubtopics = Number(item.completedSubtopics) || 0
   const totalModules = Number(item.totalModules) || 0
-  const xpReward = Number(item.xpReward) || 0
   const score = item.score === null || item.score === undefined
     ? null
     : `Skor: ${item.score}/100`
@@ -82,7 +81,6 @@ export function mapMaterialToCard(item) {
     progressPercent: progress,
     completedSubtopics,
     totalModules,
-    xpReward,
     score,
     lockMessage: item.status === 'locked_prerequisite'
       ? 'Selesaikan materi prasyarat terlebih dahulu.'
