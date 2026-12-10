@@ -1,4 +1,5 @@
 import React from 'react'
+import { MathSpan, MathText } from '../../../../components/MathText.jsx'
 
 const DIFFICULTY = {
   mudah: { label: 'Tingkat Mudah', className: 'text-primary' },
@@ -6,8 +7,8 @@ const DIFFICULTY = {
   sulit: { label: 'Tingkat Sulit', className: 'text-danger' },
 }
 
-/** Teks soal dengan sorotan variabel: {ungu} dan ~oranye~. */
-function RichText({ text }) {
+/** Teks soal dengan sorotan variabel {ungu} / ~oranye~ dan notasi LaTeX $...$. */
+function MarkerText({ text }) {
   const parts = String(text).split(/(\{[^}]*\}|~[^~]*~)/g)
   return parts.map((part, i) => {
     if (part.startsWith('{') && part.endsWith('}')) {
@@ -25,6 +26,16 @@ function RichText({ text }) {
       )
     }
     return <React.Fragment key={i}>{part}</React.Fragment>
+  })
+}
+
+function RichText({ text }) {
+  const parts = String(text).split(/(\$[^$]+\$)/g)
+  return parts.map((part, i) => {
+    if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) {
+      return <MathSpan key={i} tex={part.slice(1, -1)} />
+    }
+    return <MarkerText key={i} text={part} />
   })
 }
 
@@ -124,13 +135,14 @@ export default function KuisQuestionCard({ question, questionNumber, selectedOpt
               >
                 {option.id}
               </span>
-              <span
+              <MathText
+                as="span"
                 className={`flex-1 font-rubik font-bold text-base ${
                   isSelected ? 'text-primary-dark' : 'text-text-main'
                 }`}
               >
                 {option.label}
-              </span>
+              </MathText>
               {isSelected ? (
                 <span className="w-7 h-7 shrink-0 rounded-full bg-primary flex items-center justify-center">
                   <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

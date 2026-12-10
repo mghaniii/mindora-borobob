@@ -1,4 +1,5 @@
 import React from 'react'
+import MathText from '../../../../components/MathText.jsx'
 
 /**
  * Kartu rumus bantuan (kolom kanan bawah desain).
@@ -13,9 +14,9 @@ export default function KuisFormulaCard({ formula }) {
           Σ
         </span>
       </div>
-      <p className="mt-4 bg-surface-card rounded-xl px-4 py-3.5 text-center font-mono text-sm font-bold text-primary-dark tracking-wide">
+      <MathText className="mt-4 bg-surface-card rounded-xl px-4 py-3.5 text-center text-sm font-bold text-primary-dark tracking-wide">
         {formula.expression}
-      </p>
+      </MathText>
     </section>
   )
 }

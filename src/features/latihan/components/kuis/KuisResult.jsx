@@ -1,7 +1,6 @@
 import React from 'react'
 import Button from '../../../../components/common/Button.jsx'
-
-const stripMarkers = (text) => String(text).replace(/[{}~]/g, '')
+import MathText from '../../../../components/MathText.jsx'
 
 const formatDuration = (seconds) => `${Math.floor(seconds / 60)}m ${seconds % 60}s`
 
@@ -89,7 +88,7 @@ export default function KuisResult({ config, result, onRestart, onExit }) {
                   {String(item.number).padStart(2, '0')}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-text-main truncate">{stripMarkers(item.text)}</p>
+                  <MathText as="p" className="text-sm text-text-main truncate">{item.text}</MathText>
                   <p className="text-xs text-text-subtle font-rubik">
                     Jawabanmu: {item.selectedOption ?? '—'} · Kunci: {item.correctOption}
                     {item.isDoubtful ? ' · ditandai ragu-ragu' : ''}

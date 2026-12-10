@@ -3,14 +3,17 @@ import 'katex/dist/katex.min.css'
 
 const INLINE_MATH = /(\$[^$]+\$)/g
 
+export function MathSpan({ tex }) {
+  const html = katex.renderToString(tex, { throwOnError: false })
+  return <span dangerouslySetInnerHTML={{ __html: html }} />
+}
+
 function renderChunk(chunk, key) {
   const isMath = chunk.length > 2 && chunk.startsWith('$') && chunk.endsWith('$')
   if (!isMath) {
     return <span key={key}>{chunk}</span>
   }
-  // throwOnError false: konten dari DB yang LaTeX-nya rusak tetap dirender, bukan merontokkan halaman
-  const html = katex.renderToString(chunk.slice(1, -1), { throwOnError: false })
-  return <span key={key} dangerouslySetInnerHTML={{ __html: html }} />
+  return <MathSpan key={key} tex={chunk.slice(1, -1)} />
 }
 
 export function MathText({ children, as: Tag = 'p', className = '' }) {
