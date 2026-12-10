@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../../store'
 import * as authService from './authService'
 import { mergeUserState } from './authService'
+import { requestAnnouncementPopup } from './services/announcementService'
 
 export function useAuth() {
   const { state, setState, setUser, updateUser } = useStore()
@@ -11,6 +12,7 @@ export function useAuth() {
   const login = useCallback(async (credentials) => {
     const result = await authService.login(credentials)
     if (result.ok) {
+      requestAnnouncementPopup()
       setState((prev) => ({
         ...prev,
         user: mergeUserState(null, result.user),
@@ -23,6 +25,7 @@ export function useAuth() {
   const register = useCallback(async (data) => {
     const result = await authService.register(data)
     if (result.ok) {
+      requestAnnouncementPopup()
       setState((prev) => ({
         ...prev,
         user: mergeUserState(null, result.user),
@@ -35,6 +38,7 @@ export function useAuth() {
   const loginWithGoogle = useCallback(async () => {
     const result = await authService.loginWithGoogle()
     if (result.ok) {
+      requestAnnouncementPopup()
       setState((prev) => ({
         ...prev,
         user: mergeUserState(null, result.user),

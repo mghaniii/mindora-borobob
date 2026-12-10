@@ -1,6 +1,8 @@
 
 export { AuthLayout } from './components/AuthLayout'
 export { AuthAnnouncement } from './components/AuthAnnouncement'
+export { AuthAnnouncementModal } from './components/AuthAnnouncementModal'
+export { PostAuthAnnouncement } from './components/PostAuthAnnouncement'
 export { CreatePasswordForm } from './components/CreatePasswordForm'
 export { LoginForm } from './LoginForm'
 export { RegisterForm } from './RegisterForm'
