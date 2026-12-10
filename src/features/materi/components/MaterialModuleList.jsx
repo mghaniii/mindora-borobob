@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import MathText from '../../../components/MathText.jsx'
 import { CheckIcon, LockIcon, PlayIcon } from './ModuleIcons.jsx'
 
 function ModuleStatus({ module: item, isLocked }) {
@@ -45,7 +46,7 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
 
       <div className="flex flex-col gap-2">
         <h4 className="text-base font-bold text-text-main">{item.title}</h4>
-        <p className="text-sm text-text-muted leading-relaxed whitespace-pre-line">{item.summary}</p>
+        <MathText className="text-sm text-text-muted leading-relaxed whitespace-pre-line">{item.summary}</MathText>
       </div>
 
       {item.keyFormula && (
@@ -53,7 +54,7 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
           <span className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
             Rumus Kunci
           </span>
-          <p className="mt-1 text-sm font-bold text-primary-dark break-words">{item.keyFormula}</p>
+          <MathText className="mt-1 text-sm font-bold text-primary-dark break-words">{item.keyFormula}</MathText>
         </div>
       )}
 
@@ -62,13 +63,13 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
           <span className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
             Contoh Soal
           </span>
-          <p className="text-sm text-text-main leading-relaxed">{item.exampleProblem}</p>
+          <MathText className="text-sm text-text-main leading-relaxed">{item.exampleProblem}</MathText>
         </div>
         <div className="rounded-xl bg-white border border-correct/30 p-4 flex flex-col gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-correct-dark">
             Pembahasan
           </span>
-          <p className="text-sm text-text-main leading-relaxed whitespace-pre-line">{item.exampleSolution}</p>
+          <MathText className="text-sm text-text-main leading-relaxed whitespace-pre-line">{item.exampleSolution}</MathText>
         </div>
       </div>
 
@@ -129,7 +130,7 @@ export function MaterialModuleList({ modules, completedSubtopics, isLocked, isUp
               </span>
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm sm:text-base font-bold text-text-main">{item.title}</h3>
-                <p className="text-xs text-text-muted mt-1 line-clamp-1">{item.summary}</p>
+                <MathText as="p" className="text-xs text-text-muted mt-1 line-clamp-1">{item.summary}</MathText>
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <ModuleStatus module={item} isLocked={moduleLocked} />
