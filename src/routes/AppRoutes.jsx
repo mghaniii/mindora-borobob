@@ -1,5 +1,5 @@
 import { Routes, Route, useParams, Navigate } from 'react-router-dom'
-import { useAuth } from '../features/auth'
+import { PostAuthAnnouncement, useAuth } from '../features/auth'
 
 import Home from '../pages/Home'
 import Login from '../pages/Login'
@@ -55,7 +55,12 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" replace />
   }
 
-  return children
+  return (
+    <>
+      {children}
+      <PostAuthAnnouncement />
+    </>
+  )
 }
 
 // Remount saat itemId berganti agar state kuis selalu segar
