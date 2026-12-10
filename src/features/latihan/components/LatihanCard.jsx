@@ -4,6 +4,8 @@ import iconPenjumlahan from '../../../assets/latihan/icon-penjumlahan-perkalian.
 import iconDeterminan from '../../../assets/latihan/icon-determinan-invers-matriks.svg'
 import iconAppEkonomi from '../../../assets/latihan/icon-app-matriks-ekonomi.svg'
 import iconEvaluasi from '../../../assets/latihan/icon-evaluasi.svg'
+import iconPecahanCampuran from '../../../assets/latihan/icon-pecahan-campuran.svg'
+import iconGarisBilangan from '../../../assets/latihan/icon-garis-bilangan.svg'
 
 // Ikon Meta SVG dengan fill currentColor agar dinamis mengikuti tema/button
 function IconInfoSoal({ className = 'w-3.5 h-3.5 shrink-0' }) {
@@ -37,6 +39,8 @@ const ICON_MAP = {
   'app-matriks-ekonomi': iconAppEkonomi,
   'warning-refresh': iconEvaluasi,
   'evaluasi': iconEvaluasi,
+  'pecahan-campuran': iconPecahanCampuran,
+  'bilangan-bulat': iconGarisBilangan,
 }
 
 /**
