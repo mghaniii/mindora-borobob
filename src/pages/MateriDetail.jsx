@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Sidebar from '../components/layout/Sidebar.jsx'
 import Header from '../components/layout/Header.jsx'
+import MathText from '../components/MathText.jsx'
 import { MaterialModuleList, useMaterialDetail } from '../features/materi'
 import { ClockIcon } from '../features/materi/components/ModuleIcons.jsx'
 import { useAuth } from '../features/auth'
@@ -92,7 +93,7 @@ export default function MateriDetail() {
             </div>
             <div className="flex flex-col gap-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold font-sans text-text-main">{material.title}</h1>
-              <p className="text-sm sm:text-base text-text-muted leading-relaxed">{material.description}</p>
+              <MathText className="text-sm sm:text-base text-text-muted leading-relaxed">{material.description}</MathText>
             </div>
 
             <div className="flex items-center gap-4 flex-wrap text-sm font-sans">
