@@ -46,15 +46,15 @@ export function LeaderboardWidget({
         {leaderboard.map((user) => (
           <div
             key={user.id}
-            className={`p-2 rounded-2xl flex items-center justify-between transition-colors ${
+            className={`p-2 rounded-2xl flex items-center justify-between min-w-0 transition-colors ${
               user.isCurrentUser
                 ? 'bg-primary/10 border border-primary/20'
                 : 'hover:bg-slate-50'
             }`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               {/* Nomor urutan peringkat */}
-              <span className={`w-2 text-center text-xs ${getRankBadge(user.rank)}`}>
+              <span className={`w-2 text-center text-xs flex-shrink-0 ${getRankBadge(user.rank)}`}>
                 {user.rank}
               </span>
 
@@ -63,11 +63,11 @@ export function LeaderboardWidget({
                 <img
                   src={user.avatar}
                   alt={user.name}
-                  className="w-8 h-8 rounded-full object-cover"
+                  className="w-8 h-8 rounded-full object-cover flex-shrink-0"
                 />
               ) : (
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${
                     user.isCurrentUser
                       ? 'bg-primary text-white'
                       : 'bg-slate-200 text-zinc-700'
@@ -79,7 +79,7 @@ export function LeaderboardWidget({
 
               {/* Nama siswa */}
               <span
-                className={`text-sm truncate max-w-[140px] sm:max-w-[200px] ${
+                className={`text-sm truncate min-w-0 max-w-[140px] sm:max-w-[200px] ${
                   user.isCurrentUser
                     ? 'text-primary font-bold'
                     : 'text-zinc-800 font-medium'
@@ -91,7 +91,7 @@ export function LeaderboardWidget({
 
             {/* Total perolehan XP */}
             <span
-              className={`text-xs font-bold tracking-wide ${
+              className={`text-xs font-bold tracking-wide flex-shrink-0 ${
                 user.isCurrentUser ? 'text-primary' : 'text-gray-600'
               }`}
             >
