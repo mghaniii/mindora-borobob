@@ -2,6 +2,12 @@ import { useState } from 'react'
 import MathText from '../../../components/MathText.jsx'
 import { CheckIcon, LockIcon, PlayIcon } from './ModuleIcons.jsx'
 
+const DEFAULT_MODULE_LABELS = { formula: 'Rumus Kunci', problem: 'Contoh Soal', solution: 'Pembahasan' }
+
+const MODULE_LABELS = {
+  pengantar: { formula: 'Inti Gagasan', problem: 'Pertanyaan Refleksi', solution: 'Poin Refleksi' },
+}
+
 function ModuleStatus({ module: item, isLocked }) {
   if (item.completed) {
     return (
@@ -27,7 +33,7 @@ function ModuleStatus({ module: item, isLocked }) {
   )
 }
 
-function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose }) {
+function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose, labels }) {
   return (
     <div className="mt-4 rounded-2xl border border-primary/30 bg-surface-bg p-5 flex flex-col gap-5 animate-fade-up">
       <div className="flex items-center justify-between gap-3">
@@ -52,7 +58,7 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
       {item.keyFormula && (
         <div className="rounded-xl bg-white border border-slate-200/80 p-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
-            Rumus Kunci
+            {labels.formula}
           </span>
           <MathText className="mt-1 text-sm font-bold text-primary-dark break-words">{item.keyFormula}</MathText>
         </div>
@@ -61,13 +67,13 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="rounded-xl bg-white border border-slate-200/80 p-4 flex flex-col gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
-            Contoh Soal
+            {labels.problem}
           </span>
           <MathText className="text-sm text-text-main leading-relaxed">{item.exampleProblem}</MathText>
         </div>
         <div className="rounded-xl bg-white border border-correct/30 p-4 flex flex-col gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-correct-dark">
-            Pembahasan
+            {labels.solution}
           </span>
           <MathText className="text-sm text-text-main leading-relaxed whitespace-pre-line">{item.exampleSolution}</MathText>
         </div>
@@ -90,8 +96,9 @@ function ModuleLesson({ module: item, isLocked, isUpdating, onComplete, onClose 
   )
 }
 
-export function MaterialModuleList({ modules, completedSubtopics, isLocked, isUpdating, onCompleteModule }) {
+export function MaterialModuleList({ modules, completedSubtopics, isLocked, isUpdating, onCompleteModule, categoryFilter }) {
   const [openIndex, setOpenIndex] = useState(null)
+  const labels = MODULE_LABELS[categoryFilter] || DEFAULT_MODULE_LABELS
 
   if (!modules || modules.length === 0) {
     return (
@@ -150,6 +157,7 @@ export function MaterialModuleList({ modules, completedSubtopics, isLocked, isUp
                 module={item}
                 isLocked={moduleLocked}
                 isUpdating={isUpdating}
+                labels={labels}
                 onComplete={() => onCompleteModule(item.index)}
                 onClose={() => setOpenIndex(null)}
               />

@@ -4,6 +4,7 @@ import thumbnailGeometri from '../../../assets/materi/thumbnail-geometri-materi.
 import thumbnailStatistika from '../../../assets/materi/thumbnail-statistika-materi.svg'
 import bannerOperasiCampuran from '../../../assets/banner-operasi-campuran.svg'
 import bannerBilanganBulat from '../../../assets/banner-bilangan-bulat.svg'
+import bannerCaraBerpikirMTK from '../../../assets/banner-cara-berpikir-mtk.svg'
 
 const CATEGORY_VISUALS = {
   aljabar: {
@@ -25,6 +26,11 @@ const CATEGORY_VISUALS = {
     tagColor: 'text-secondary',
     bannerBg: 'bg-secondary/10',
     image: null,
+  },
+  pengantar: {
+    tagColor: 'text-primary',
+    bannerBg: 'bg-primary/10',
+    image: bannerCaraBerpikirMTK,
   },
 }
 

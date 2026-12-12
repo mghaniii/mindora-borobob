@@ -156,6 +156,7 @@ export default function MateriDetail() {
               completedSubtopics={material.completedSubtopics}
               isLocked={material.isLocked}
               isUpdating={materi.isUpdating}
+              categoryFilter={material.categoryFilter}
               onCompleteModule={completeModule}
             />
           </section>
