@@ -5,6 +5,7 @@ import thumbnailStatistika from '../../../assets/materi/thumbnail-statistika-mat
 import bannerOperasiCampuran from '../../../assets/banner-operasi-campuran.svg'
 import bannerBilanganBulat from '../../../assets/banner-bilangan-bulat.svg'
 import bannerCaraBerpikirMTK from '../../../assets/banner-cara-berpikir-mtk.svg'
+import bannerSimbolMatematika from '../../../assets/banner-simbol-matematika.svg'
 
 const CATEGORY_VISUALS = {
   aljabar: {
@@ -46,6 +47,9 @@ const MATERIAL_VISUALS = {
   },
   'mat-2': {
     image: bannerBilanganBulat,
+  },
+  'mat-7': {
+    image: bannerSimbolMatematika,
   },
 }
 
