@@ -2,6 +2,7 @@ import { api } from '../../../services/api.js'
 
 export const CATEGORIES = [
   { id: 'all', label: 'Semua Materi' },
+  { id: 'pengantar', label: 'Pengantar' },
   { id: 'bilangan', label: 'Bilangan & Pecahan' },
   { id: 'aljabar', label: 'Aljabar Dasar' },
   { id: 'geometri', label: 'Geometri & Pengukuran' },
@@ -23,6 +24,7 @@ export const SORT_OPTIONS = [
 ]
 
 const CATEGORY_COLORS = {
+  pengantar: 'bg-amber-100 text-amber-800',
   bilangan: 'bg-violet-100 text-primary',
   aljabar: 'bg-purple-100/80 text-purple-800',
   geometri: 'bg-sky-50 text-sky-800',

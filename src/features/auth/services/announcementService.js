@@ -5,12 +5,12 @@
  * mengubah komponen/hook.
  */
 const ACTIVE_ANNOUNCEMENT = {
-  id: 'materi-bilangan-2026-01',
-  badge: 'Materi Terbaru',
-  title: 'Materi Bilangan sudah diperbarui!',
+  id: 'materi-cara-berpikir-2026-12',
+  badge: 'Bahan Bacaan Baru',
+  title: 'Cara Berpikir Matematika',
   message:
-    'Kini lebih menarik dibaca: kenali apa itu bilangan, jenis-jenisnya, dan contohnya di kehidupan sehari-hari.',
-  ctaLabel: 'Lihat Materi',
+    'Sebelum masuk ke rumus dan hitungan, kenali dulu cara berpikir di baliknya: matematika sebagai bahasa pola, kesalahan sebagai bagian dari proses belajar, dan ruang yang masih penuh pertanyaan terbuka. Tujuh sub-bab singkat menanti di paling atas katalog materi.',
+  ctaLabel: 'Baca Sekarang',
   ctaHref: '/materi',
 }
 
