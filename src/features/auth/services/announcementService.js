@@ -5,11 +5,11 @@
  * mengubah komponen/hook.
  */
 const ACTIVE_ANNOUNCEMENT = {
-  id: 'materi-cara-berpikir-2026-12',
+  id: 'materi-pengantar-2026-12',
   badge: 'Bahan Bacaan Baru',
-  title: 'Cara Berpikir Matematika',
+  title: 'Cara Berpikir & Simbol Matematika',
   message:
-    'Sebelum masuk ke rumus dan hitungan, kenali dulu cara berpikir di baliknya: matematika sebagai bahasa pola, kesalahan sebagai bagian dari proses belajar, dan ruang yang masih penuh pertanyaan terbuka. Tujuh sub-bab singkat menanti di paling atas katalog materi.',
+    'Sebelum masuk ke rumus dan hitungan, kenali dulu dua bahan pengantar: cara berpikir di balik matematika, mulai dari bahasa pola hingga kesalahan sebagai bagian dari proses belajar, lalu kebiasaan membaca simbol dengan kata. Lima belas sub-bab singkat menanti di paling atas katalog materi.',
   ctaLabel: 'Baca Sekarang',
   ctaHref: '/materi',
 }
